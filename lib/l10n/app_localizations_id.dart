@@ -16,8 +16,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get homeEmptyTitle => 'Belum ada server';
 
   @override
-  String get homeEmptyBody =>
-      'Server kamu akan muncul di sini. Versi ini belum bisa menambah server.';
+  String get homeEmptyBody => 'Tambahkan server untuk melihatnya di sini.';
 
   @override
   String get homeErrorTitle => 'Daftar server gagal dimuat';
@@ -28,4 +27,171 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get retryAction => 'Coba lagi';
+
+  @override
+  String get addServerAction => 'Tambah server';
+
+  @override
+  String get addServerTitle => 'Tambah server Coolify';
+
+  @override
+  String get serverNameLabel => 'Nama';
+
+  @override
+  String get serverNameHelp => 'Hanya tampil di aplikasi ini';
+
+  @override
+  String get serverNameMissing => 'Isi namanya';
+
+  @override
+  String get serverAddressLabel => 'Alamat server';
+
+  @override
+  String get serverAddressHelp =>
+      'Contoh: https://coolify.example.com atau http://192.168.1.10:8000. Alamat LAN dan VPN bisa dipakai selama HP ini ada di jaringan itu.';
+
+  @override
+  String get serverAddressMissing => 'Isi alamat servernya';
+
+  @override
+  String get serverAddressScheme => 'Awali dengan https:// atau http://';
+
+  @override
+  String get serverAddressInvalid => 'Alamat ini tidak valid';
+
+  @override
+  String get serverAddressCredentials =>
+      'Hapus nama pengguna dan sandi dari alamat';
+
+  @override
+  String get httpWarning =>
+      'HTTP tidak terenkripsi. Orang lain di jaringan bisa membaca token kamu. Pakai HTTPS, atau sambungkan hanya lewat VPN atau jaringan yang kamu percaya.';
+
+  @override
+  String get serverTokenLabel => 'Token API';
+
+  @override
+  String get serverTokenHelp =>
+      'Disimpan terenkripsi di HP ini dan hanya dikirim ke server ini';
+
+  @override
+  String get serverTokenMissing => 'Isi token API-nya';
+
+  @override
+  String get serverTokenInvalid => 'Token tidak berisi spasi atau baris baru';
+
+  @override
+  String get showTokenAction => 'Tampilkan token';
+
+  @override
+  String get hideTokenAction => 'Sembunyikan token';
+
+  @override
+  String get tokenGuideTitle => 'Cara mendapatkan token';
+
+  @override
+  String get tokenGuideEnableApi =>
+      'Di Coolify, buka Settings > Advanced lalu ubah API access menjadi Enabled. Kalau Allowed IPs terisi, alamat yang dipakai HP ini harus termasuk di dalamnya. Lewati langkah ini di Coolify Cloud.';
+
+  @override
+  String get tokenGuideCreate =>
+      'Buka Keys & Tokens > API Tokens lalu buat token baru. Nama menu bisa berbeda di tiap versi Coolify.';
+
+  @override
+  String get tokenGuidePermissions =>
+      'Pilih izin read dan deploy saja. Dermaga tidak butuh write, delete, atau root.';
+
+  @override
+  String get tokenGuideCopy =>
+      'Salin tokennya saat itu juga. Coolify hanya menampilkannya sekali.';
+
+  @override
+  String get testAndSaveAction => 'Uji dan simpan';
+
+  @override
+  String get testingConnection => 'Menguji koneksi…';
+
+  @override
+  String get saveAnywayAction => 'Tetap simpan';
+
+  @override
+  String get serverSaveFailed => 'Server gagal disimpan di HP ini. Coba lagi.';
+
+  @override
+  String connectionSucceeded(String version) {
+    return 'Tersambung ke Coolify $version';
+  }
+
+  @override
+  String get connectionInvalidToken =>
+      'Server menolak token ini. Pastikan tokennya tersalin utuh dan belum kedaluwarsa.';
+
+  @override
+  String get connectionMissingReadPermission =>
+      'Token ini tidak punya izin read. Buat token dengan izin read dan deploy.';
+
+  @override
+  String get connectionApiDisabled =>
+      'Akses API di server ini mati. Aktifkan di Coolify lewat Settings > Advanced.';
+
+  @override
+  String get connectionAddressNotAllowed =>
+      'Server ini tidak menerima permintaan API dari jaringan kamu saat ini. Periksa Allowed IPs di Coolify lewat Settings > Advanced.';
+
+  @override
+  String get connectionForbidden =>
+      'Server menolak akses. Bisa jadi firewall atau proxy di depan Coolify memblokirnya.';
+
+  @override
+  String connectionRedirected(String address) {
+    return 'Alamat ini mengalihkan ke $address. Kalau itu memang server kamu, pakai sebagai alamat server.';
+  }
+
+  @override
+  String get connectionNotCoolify =>
+      'Alamat ini merespons, tetapi bukan seperti server Coolify. Periksa alamat dan portnya.';
+
+  @override
+  String get connectionServerError =>
+      'Server mengalami kesalahan internal. Coba lagi nanti.';
+
+  @override
+  String get connectionSecureConnectionFailed =>
+      'Koneksi aman gagal dibuat. Sertifikatnya mungkin tidak valid atau dibuat sendiri, atau servernya hanya mendukung HTTP.';
+
+  @override
+  String get connectionTimedOut =>
+      'Server terlalu lama merespons. Periksa alamatnya dan apakah kamu perlu VPN.';
+
+  @override
+  String get connectionUnreachable =>
+      'Server tidak bisa dijangkau. Periksa alamatnya, koneksi internet kamu, dan apakah kamu perlu VPN.';
+
+  @override
+  String serverOptionsTooltip(String name) {
+    return 'Opsi untuk $name';
+  }
+
+  @override
+  String get removeServerAction => 'Hapus dari HP ini';
+
+  @override
+  String removeServerTitle(String name) {
+    return 'Hapus $name?';
+  }
+
+  @override
+  String get removeServerBody =>
+      'Server ini dan tokennya akan dihapus dari HP ini. Tidak ada yang berubah di server. Tokennya tetap berlaku sampai kamu mencabutnya di Coolify.';
+
+  @override
+  String get removeServerConfirm => 'Hapus';
+
+  @override
+  String removeServerFailed(String name) {
+    return '$name gagal dihapus';
+  }
+
+  @override
+  String get cancelAction => 'Batal';
 }

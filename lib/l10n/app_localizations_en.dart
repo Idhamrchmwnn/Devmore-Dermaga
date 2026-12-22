@@ -16,8 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeEmptyTitle => 'No servers yet';
 
   @override
-  String get homeEmptyBody =>
-      'Your servers will appear here. Adding one is not available in this version yet.';
+  String get homeEmptyBody => 'Add a server to see it here.';
 
   @override
   String get homeErrorTitle => 'Could not load your servers';
@@ -27,4 +26,172 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retryAction => 'Try again';
+
+  @override
+  String get addServerAction => 'Add server';
+
+  @override
+  String get addServerTitle => 'Add a Coolify server';
+
+  @override
+  String get serverNameLabel => 'Name';
+
+  @override
+  String get serverNameHelp => 'Only shown in this app';
+
+  @override
+  String get serverNameMissing => 'Enter a name';
+
+  @override
+  String get serverAddressLabel => 'Server address';
+
+  @override
+  String get serverAddressHelp =>
+      'For example https://coolify.example.com or http://192.168.1.10:8000. LAN and VPN addresses work while this phone is on that network.';
+
+  @override
+  String get serverAddressMissing => 'Enter the server address';
+
+  @override
+  String get serverAddressScheme => 'Start with https:// or http://';
+
+  @override
+  String get serverAddressInvalid => 'This address is not valid';
+
+  @override
+  String get serverAddressCredentials =>
+      'Remove the user name and password from the address';
+
+  @override
+  String get httpWarning =>
+      'HTTP is not encrypted. Others on the network can read your token. Use HTTPS, or only connect through a VPN or a network you trust.';
+
+  @override
+  String get serverTokenLabel => 'API token';
+
+  @override
+  String get serverTokenHelp =>
+      'Stored encrypted on this phone and only sent to this server';
+
+  @override
+  String get serverTokenMissing => 'Enter the API token';
+
+  @override
+  String get serverTokenInvalid => 'A token has no spaces or line breaks';
+
+  @override
+  String get showTokenAction => 'Show token';
+
+  @override
+  String get hideTokenAction => 'Hide token';
+
+  @override
+  String get tokenGuideTitle => 'How to get a token';
+
+  @override
+  String get tokenGuideEnableApi =>
+      'In Coolify, open Settings > Advanced and set API access to Enabled. If Allowed IPs is filled in, it must include the address this phone connects from. Skip this step on Coolify Cloud.';
+
+  @override
+  String get tokenGuideCreate =>
+      'Open Keys & Tokens > API Tokens and create a new token. Menu names can differ between Coolify versions.';
+
+  @override
+  String get tokenGuidePermissions =>
+      'Choose only the read and deploy permissions. Dermaga does not need write, delete, or root.';
+
+  @override
+  String get tokenGuideCopy =>
+      'Copy the token right away. Coolify shows it only once.';
+
+  @override
+  String get testAndSaveAction => 'Test and save';
+
+  @override
+  String get testingConnection => 'Testing connection…';
+
+  @override
+  String get saveAnywayAction => 'Save anyway';
+
+  @override
+  String get serverSaveFailed =>
+      'The server could not be saved on this phone. Try again.';
+
+  @override
+  String connectionSucceeded(String version) {
+    return 'Connected to Coolify $version';
+  }
+
+  @override
+  String get connectionInvalidToken =>
+      'The server rejected this token. Check that it was copied in full and has not expired.';
+
+  @override
+  String get connectionMissingReadPermission =>
+      'This token has no read permission. Create one with read and deploy.';
+
+  @override
+  String get connectionApiDisabled =>
+      'API access is turned off on this server. Turn it on in Coolify under Settings > Advanced.';
+
+  @override
+  String get connectionAddressNotAllowed =>
+      'This server does not accept API requests from your current network. Check Allowed IPs in Coolify under Settings > Advanced.';
+
+  @override
+  String get connectionForbidden =>
+      'The server refused access. A firewall or proxy in front of Coolify may be blocking it.';
+
+  @override
+  String connectionRedirected(String address) {
+    return 'This address forwards to $address. If that is your server, use it as the server address.';
+  }
+
+  @override
+  String get connectionNotCoolify =>
+      'The address answered, but not like a Coolify server. Check the address and port.';
+
+  @override
+  String get connectionServerError =>
+      'The server reported an internal error. Try again later.';
+
+  @override
+  String get connectionSecureConnectionFailed =>
+      'A secure connection could not be made. The certificate may be invalid or self-signed, or the server may only support HTTP.';
+
+  @override
+  String get connectionTimedOut =>
+      'The server took too long to answer. Check the address and whether you need a VPN.';
+
+  @override
+  String get connectionUnreachable =>
+      'The server could not be reached. Check the address, your internet connection, and whether you need a VPN.';
+
+  @override
+  String serverOptionsTooltip(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String get removeServerAction => 'Remove from this phone';
+
+  @override
+  String removeServerTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get removeServerBody =>
+      'The server and its token will be removed from this phone. Nothing changes on the server. The token stays valid there until you revoke it in Coolify.';
+
+  @override
+  String get removeServerConfirm => 'Remove';
+
+  @override
+  String removeServerFailed(String name) {
+    return 'Could not remove $name';
+  }
+
+  @override
+  String get cancelAction => 'Cancel';
 }

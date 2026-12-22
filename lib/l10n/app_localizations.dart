@@ -110,7 +110,7 @@ abstract class AppLocalizations {
   /// Explanation below the empty home screen heading.
   ///
   /// In en, this message translates to:
-  /// **'Your servers will appear here. Adding one is not available in this version yet.'**
+  /// **'Add a server to see it here.'**
   String get homeEmptyBody;
 
   /// Heading on the home screen when the local server list cannot be read.
@@ -130,6 +130,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get retryAction;
+
+  /// Button on the home screen that opens the add server form.
+  ///
+  /// In en, this message translates to:
+  /// **'Add server'**
+  String get addServerAction;
+
+  /// Title of the add server screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a Coolify server'**
+  String get addServerTitle;
+
+  /// Label of the server name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get serverNameLabel;
+
+  /// Help below the server name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Only shown in this app'**
+  String get serverNameHelp;
+
+  /// Error when the server name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get serverNameMissing;
+
+  /// Label of the server address field.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get serverAddressLabel;
+
+  /// Help below the server address field.
+  ///
+  /// In en, this message translates to:
+  /// **'For example https://coolify.example.com or http://192.168.1.10:8000. LAN and VPN addresses work while this phone is on that network.'**
+  String get serverAddressHelp;
+
+  /// Error when the server address is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the server address'**
+  String get serverAddressMissing;
+
+  /// Error when the address has no supported scheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with https:// or http://'**
+  String get serverAddressScheme;
+
+  /// Error when the address cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'This address is not valid'**
+  String get serverAddressInvalid;
+
+  /// Error when the address contains credentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the user name and password from the address'**
+  String get serverAddressCredentials;
+
+  /// Warning shown when the address uses HTTP.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTP is not encrypted. Others on the network can read your token. Use HTTPS, or only connect through a VPN or a network you trust.'**
+  String get httpWarning;
+
+  /// Label of the token field.
+  ///
+  /// In en, this message translates to:
+  /// **'API token'**
+  String get serverTokenLabel;
+
+  /// Help below the token field.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored encrypted on this phone and only sent to this server'**
+  String get serverTokenHelp;
+
+  /// Error when the token is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the API token'**
+  String get serverTokenMissing;
+
+  /// Error when the token has characters that cannot be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'A token has no spaces or line breaks'**
+  String get serverTokenInvalid;
+
+  /// Tooltip of the button that reveals the token.
+  ///
+  /// In en, this message translates to:
+  /// **'Show token'**
+  String get showTokenAction;
+
+  /// Tooltip of the button that hides the token.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide token'**
+  String get hideTokenAction;
+
+  /// Title of the expandable token instructions.
+  ///
+  /// In en, this message translates to:
+  /// **'How to get a token'**
+  String get tokenGuideTitle;
+
+  /// Token instructions, step 1. Keep Coolify menu names in English.
+  ///
+  /// In en, this message translates to:
+  /// **'In Coolify, open Settings > Advanced and set API access to Enabled. If Allowed IPs is filled in, it must include the address this phone connects from. Skip this step on Coolify Cloud.'**
+  String get tokenGuideEnableApi;
+
+  /// Token instructions, step 2. Keep Coolify menu names in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Keys & Tokens > API Tokens and create a new token. Menu names can differ between Coolify versions.'**
+  String get tokenGuideCreate;
+
+  /// Token instructions, step 3. Keep permission names in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose only the read and deploy permissions. Dermaga does not need write, delete, or root.'**
+  String get tokenGuidePermissions;
+
+  /// Token instructions, step 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the token right away. Coolify shows it only once.'**
+  String get tokenGuideCopy;
+
+  /// Button that tests the connection and saves the server when it works.
+  ///
+  /// In en, this message translates to:
+  /// **'Test and save'**
+  String get testAndSaveAction;
+
+  /// Button label while the connection is tested.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing connection…'**
+  String get testingConnection;
+
+  /// Button that saves the server although the connection test failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Save anyway'**
+  String get saveAnywayAction;
+
+  /// Error when local storage fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not be saved on this phone. Try again.'**
+  String get serverSaveFailed;
+
+  /// Message after a successful connection test.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to Coolify {version}'**
+  String connectionSucceeded(String version);
+
+  /// Connection test failure.
+  ///
+  /// In en, this message translates to:
+  /// **'The server rejected this token. Check that it was copied in full and has not expired.'**
+  String get connectionInvalidToken;
+
+  /// Connection test failure.
+  ///
+  /// In en, this message translates to:
+  /// **'This token has no read permission. Create one with read and deploy.'**
+  String get connectionMissingReadPermission;
+
+  /// Connection test failure.
+  ///
+  /// In en, this message translates to:
+  /// **'API access is turned off on this server. Turn it on in Coolify under Settings > Advanced.'**
+  String get connectionApiDisabled;
+
+  /// Connection test failure.
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not accept API requests from your current network. Check Allowed IPs in Coolify under Settings > Advanced.'**
+  String get connectionAddressNotAllowed;
+
+  /// Connection test failure.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused access. A firewall or proxy in front of Coolify may be blocking it.'**
+  String get connectionForbidden;
+
+  /// Connection test failure.
+  ///
+  /// In en, this message translates to:
+  /// **'This address forwards to {address}. If that is your server, use it as the server address.'**
+  String connectionRedirected(String address);
+
+  /// Connection test failure.
+  ///
+  /// In en, this message translates to:
+  /// **'The address answered, but not like a Coolify server. Check the address and port.'**
+  String get connectionNotCoolify;
+
+  /// Connection test failure.
+  ///
+  /// In en, this message translates to:
+  /// **'The server reported an internal error. Try again later.'**
+  String get connectionServerError;
+
+  /// Connection test failure.
+  ///
+  /// In en, this message translates to:
+  /// **'A secure connection could not be made. The certificate may be invalid or self-signed, or the server may only support HTTP.'**
+  String get connectionSecureConnectionFailed;
+
+  /// Connection test failure.
+  ///
+  /// In en, this message translates to:
+  /// **'The server took too long to answer. Check the address and whether you need a VPN.'**
+  String get connectionTimedOut;
+
+  /// Connection test failure.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not be reached. Check the address, your internet connection, and whether you need a VPN.'**
+  String get connectionUnreachable;
+
+  /// Tooltip of the menu button next to a server.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String serverOptionsTooltip(String name);
+
+  /// Menu item that removes a server from the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from this phone'**
+  String get removeServerAction;
+
+  /// Title of the removal confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String removeServerTitle(String name);
+
+  /// Body of the removal confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'The server and its token will be removed from this phone. Nothing changes on the server. The token stays valid there until you revoke it in Coolify.'**
+  String get removeServerBody;
+
+  /// Button that confirms the removal.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeServerConfirm;
+
+  /// Message when removing a server fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove {name}'**
+  String removeServerFailed(String name);
+
+  /// Button that closes a dialog without doing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelAction;
 }
 
 class _AppLocalizationsDelegate

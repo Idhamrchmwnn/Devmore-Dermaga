@@ -1,35 +1,13 @@
 import 'package:dermaga/src/app.dart';
 import 'package:dermaga/src/servers/server.dart';
 import 'package:dermaga/src/servers/server_providers.dart';
-import 'package:dermaga/src/storage/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_token_vault.dart';
 import 'support/memory_database.dart';
-
-Future<void> pumpApp(
-  WidgetTester tester, {
-  Locale locale = const Locale('en'),
-  AppDatabase? database,
-}) async {
-  final appDatabase = database ?? memoryDatabase();
-  addTearDown(appDatabase.close);
-  tester.platformDispatcher.localesTestValue = [locale];
-  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-  await tester.pumpWidget(
-    ProviderScope(
-      retry: (_, _) => null,
-      overrides: [
-        appDatabaseProvider.overrideWithValue(appDatabase),
-        tokenVaultProvider.overrideWithValue(FakeTokenVault()),
-      ],
-      child: const DermagaApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
+import 'support/pump_app.dart';
 
 Future<Server> addServer(WidgetTester tester, String name, String url) {
   final container = ProviderScope.containerOf(
@@ -113,5 +91,49 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('No servers yet'), findsOneWidget);
+  });
+
+  testWidgets('removes a server only after confirmation', (tester) async {
+    await pumpApp(tester);
+    await addServer(tester, 'Home lab', 'http://192.168.1.10:8000');
+    await tester.pumpAndSettle();
+
+    Future<void> openDialog() async {
+      await tester.tap(find.byTooltip('Options for Home lab'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove from this phone'));
+      await tester.pumpAndSettle();
+    }
+
+    await openDialog();
+    expect(
+      find.textContaining('Nothing changes on the server'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.text('Home lab'), findsOneWidget);
+
+    await openDialog();
+    await tester.tap(find.text('Remove'));
+    await tester.pumpAndSettle();
+    expect(find.text('No servers yet'), findsOneWidget);
+  });
+
+  testWidgets('says so when a server cannot be removed', (tester) async {
+    final vault = FakeTokenVault()..deleteError = StateError('keystore');
+    await pumpApp(tester, vault: vault);
+    await addServer(tester, 'Home lab', 'http://192.168.1.10:8000');
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Options for Home lab'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Remove from this phone'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Remove'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Could not remove Home lab'), findsOneWidget);
+    expect(find.text('Home lab'), findsOneWidget);
   });
 }

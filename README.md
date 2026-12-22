@@ -3,12 +3,13 @@
 Panel Android untuk server PaaS yang kamu host sendiri. Dukungan pertama adalah
 Coolify, lalu Dokploy dan CapRover.
 
-**Status: tahap awal, belum bisa dipakai.** Penyimpanan server dan token sudah
-ada, tetapi layar untuk menambah server belum.
+**Status: tahap awal.** Kamu sudah bisa menambah server Coolify dan menguji
+koneksinya, tetapi daftar aplikasi, deploy, dan restart belum ada.
 Urutan pengerjaannya ada di [ROADMAP.md](ROADMAP.md).
 
 *An Android panel for self-hosted PaaS servers, starting with Coolify. Early
-stage: server and token storage exist, but there is no screen to add a server.*
+stage: you can add a Coolify server and test the connection, but listing,
+deploying, and restarting apps is not available yet.*
 
 ## Rencana versi pertama
 

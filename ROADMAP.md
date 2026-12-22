@@ -6,7 +6,7 @@ Satu sesi mengerjakan satu tugas, dari atas ke bawah.
 
 - [x] 1. Kerangka Flutter, analisis kode, tes, CI, LICENSE
 - [x] 2. Brankas kunci dan daftar server
-- [ ] 3. Layar tambah server dan uji koneksi
+- [x] 3. Layar tambah server dan uji koneksi
 - [ ] 4. Adaptor Coolify dan tesnya
 - [ ] 5. Daftar aplikasi dan status
 - [ ] 6. Detail aplikasi, deploy, dan restart dengan konfirmasi serta biometrik
@@ -25,3 +25,4 @@ Hanya Idham yang mencentang kotak ini, setelah mencoba APK di HP.
 
 - 2026-12-22: Tugas 1 selesai. Untuk tugas 3, tambahkan izin `INTERNET` ke manifest utama (templat Flutter hanya memberinya ke build debug dan profile). Untuk tugas 10, build release masih memakai kunci debug.
 - 2026-12-22: Tugas 2 selesai. `ServerRepository.add` dan `remove` sudah ada tetapi belum punya layar; keduanya masuk tugas 3. Enkripsi Keystore belum teruji di HP, karena tes memakai penyimpanan tiruan.
+- 2026-12-22: Tugas 3 selesai, termasuk menghapus server dari HP. Uji koneksi memakai `GET /api/v1/version`, jadi hanya membuktikan izin `read`; izin `deploy` baru ketahuan saat deploy pertama. Koneksi ke server sungguhan belum teruji. Kalau nanti `targetSdk` naik ke 37, alamat LAN butuh izin `ACCESS_LOCAL_NETWORK`.

@@ -8,7 +8,7 @@
   "@homeEmptyTitle": {
     "description": "Heading on the home screen when no server has been added."
   },
-  "homeEmptyBody": "Your servers will appear here. Adding one is not available in this version yet.",
+  "homeEmptyBody": "Add a server to see it here.",
   "@homeEmptyBody": {
     "description": "Explanation below the empty home screen heading."
   },
@@ -23,5 +23,219 @@
   "retryAction": "Try again",
   "@retryAction": {
     "description": "Button that repeats an action that failed."
+  },
+  "addServerAction": "Add server",
+  "@addServerAction": {
+    "description": "Button on the home screen that opens the add server form."
+  },
+  "addServerTitle": "Add a Coolify server",
+  "@addServerTitle": {
+    "description": "Title of the add server screen."
+  },
+  "serverNameLabel": "Name",
+  "@serverNameLabel": {
+    "description": "Label of the server name field."
+  },
+  "serverNameHelp": "Only shown in this app",
+  "@serverNameHelp": {
+    "description": "Help below the server name field."
+  },
+  "serverNameMissing": "Enter a name",
+  "@serverNameMissing": {
+    "description": "Error when the server name is empty."
+  },
+  "serverAddressLabel": "Server address",
+  "@serverAddressLabel": {
+    "description": "Label of the server address field."
+  },
+  "serverAddressHelp": "For example https://coolify.example.com or http://192.168.1.10:8000. LAN and VPN addresses work while this phone is on that network.",
+  "@serverAddressHelp": {
+    "description": "Help below the server address field."
+  },
+  "serverAddressMissing": "Enter the server address",
+  "@serverAddressMissing": {
+    "description": "Error when the server address is empty."
+  },
+  "serverAddressScheme": "Start with https:// or http://",
+  "@serverAddressScheme": {
+    "description": "Error when the address has no supported scheme."
+  },
+  "serverAddressInvalid": "This address is not valid",
+  "@serverAddressInvalid": {
+    "description": "Error when the address cannot be read."
+  },
+  "serverAddressCredentials": "Remove the user name and password from the address",
+  "@serverAddressCredentials": {
+    "description": "Error when the address contains credentials."
+  },
+  "httpWarning": "HTTP is not encrypted. Others on the network can read your token. Use HTTPS, or only connect through a VPN or a network you trust.",
+  "@httpWarning": {
+    "description": "Warning shown when the address uses HTTP."
+  },
+  "serverTokenLabel": "API token",
+  "@serverTokenLabel": {
+    "description": "Label of the token field."
+  },
+  "serverTokenHelp": "Stored encrypted on this phone and only sent to this server",
+  "@serverTokenHelp": {
+    "description": "Help below the token field."
+  },
+  "serverTokenMissing": "Enter the API token",
+  "@serverTokenMissing": {
+    "description": "Error when the token is empty."
+  },
+  "serverTokenInvalid": "A token has no spaces or line breaks",
+  "@serverTokenInvalid": {
+    "description": "Error when the token has characters that cannot be sent."
+  },
+  "showTokenAction": "Show token",
+  "@showTokenAction": {
+    "description": "Tooltip of the button that reveals the token."
+  },
+  "hideTokenAction": "Hide token",
+  "@hideTokenAction": {
+    "description": "Tooltip of the button that hides the token."
+  },
+  "tokenGuideTitle": "How to get a token",
+  "@tokenGuideTitle": {
+    "description": "Title of the expandable token instructions."
+  },
+  "tokenGuideEnableApi": "In Coolify, open Settings > Advanced and set API access to Enabled. If Allowed IPs is filled in, it must include the address this phone connects from. Skip this step on Coolify Cloud.",
+  "@tokenGuideEnableApi": {
+    "description": "Token instructions, step 1. Keep Coolify menu names in English."
+  },
+  "tokenGuideCreate": "Open Keys & Tokens > API Tokens and create a new token. Menu names can differ between Coolify versions.",
+  "@tokenGuideCreate": {
+    "description": "Token instructions, step 2. Keep Coolify menu names in English."
+  },
+  "tokenGuidePermissions": "Choose only the read and deploy permissions. Dermaga does not need write, delete, or root.",
+  "@tokenGuidePermissions": {
+    "description": "Token instructions, step 3. Keep permission names in English."
+  },
+  "tokenGuideCopy": "Copy the token right away. Coolify shows it only once.",
+  "@tokenGuideCopy": {
+    "description": "Token instructions, step 4."
+  },
+  "testAndSaveAction": "Test and save",
+  "@testAndSaveAction": {
+    "description": "Button that tests the connection and saves the server when it works."
+  },
+  "testingConnection": "Testing connection…",
+  "@testingConnection": {
+    "description": "Button label while the connection is tested."
+  },
+  "saveAnywayAction": "Save anyway",
+  "@saveAnywayAction": {
+    "description": "Button that saves the server although the connection test failed."
+  },
+  "serverSaveFailed": "The server could not be saved on this phone. Try again.",
+  "@serverSaveFailed": {
+    "description": "Error when local storage fails."
+  },
+  "connectionSucceeded": "Connected to Coolify {version}",
+  "@connectionSucceeded": {
+    "description": "Message after a successful connection test.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "4.1.0"
+      }
+    }
+  },
+  "connectionInvalidToken": "The server rejected this token. Check that it was copied in full and has not expired.",
+  "@connectionInvalidToken": {
+    "description": "Connection test failure."
+  },
+  "connectionMissingReadPermission": "This token has no read permission. Create one with read and deploy.",
+  "@connectionMissingReadPermission": {
+    "description": "Connection test failure."
+  },
+  "connectionApiDisabled": "API access is turned off on this server. Turn it on in Coolify under Settings > Advanced.",
+  "@connectionApiDisabled": {
+    "description": "Connection test failure."
+  },
+  "connectionAddressNotAllowed": "This server does not accept API requests from your current network. Check Allowed IPs in Coolify under Settings > Advanced.",
+  "@connectionAddressNotAllowed": {
+    "description": "Connection test failure."
+  },
+  "connectionForbidden": "The server refused access. A firewall or proxy in front of Coolify may be blocking it.",
+  "@connectionForbidden": {
+    "description": "Connection test failure."
+  },
+  "connectionRedirected": "This address forwards to {address}. If that is your server, use it as the server address.",
+  "@connectionRedirected": {
+    "description": "Connection test failure.",
+    "placeholders": {
+      "address": {
+        "type": "String",
+        "example": "https://coolify.example.com"
+      }
+    }
+  },
+  "connectionNotCoolify": "The address answered, but not like a Coolify server. Check the address and port.",
+  "@connectionNotCoolify": {
+    "description": "Connection test failure."
+  },
+  "connectionServerError": "The server reported an internal error. Try again later.",
+  "@connectionServerError": {
+    "description": "Connection test failure."
+  },
+  "connectionSecureConnectionFailed": "A secure connection could not be made. The certificate may be invalid or self-signed, or the server may only support HTTP.",
+  "@connectionSecureConnectionFailed": {
+    "description": "Connection test failure."
+  },
+  "connectionTimedOut": "The server took too long to answer. Check the address and whether you need a VPN.",
+  "@connectionTimedOut": {
+    "description": "Connection test failure."
+  },
+  "connectionUnreachable": "The server could not be reached. Check the address, your internet connection, and whether you need a VPN.",
+  "@connectionUnreachable": {
+    "description": "Connection test failure."
+  },
+  "serverOptionsTooltip": "Options for {name}",
+  "@serverOptionsTooltip": {
+    "description": "Tooltip of the menu button next to a server.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Home lab"
+      }
+    }
+  },
+  "removeServerAction": "Remove from this phone",
+  "@removeServerAction": {
+    "description": "Menu item that removes a server from the app."
+  },
+  "removeServerTitle": "Remove {name}?",
+  "@removeServerTitle": {
+    "description": "Title of the removal confirmation.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Home lab"
+      }
+    }
+  },
+  "removeServerBody": "The server and its token will be removed from this phone. Nothing changes on the server. The token stays valid there until you revoke it in Coolify.",
+  "@removeServerBody": {
+    "description": "Body of the removal confirmation."
+  },
+  "removeServerConfirm": "Remove",
+  "@removeServerConfirm": {
+    "description": "Button that confirms the removal."
+  },
+  "removeServerFailed": "Could not remove {name}",
+  "@removeServerFailed": {
+    "description": "Message when removing a server fails.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Home lab"
+      }
+    }
+  },
+  "cancelAction": "Cancel",
+  "@cancelAction": {
+    "description": "Button that closes a dialog without doing anything."
   }
 }
