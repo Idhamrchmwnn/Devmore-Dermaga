@@ -18,4 +18,14 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get homeEmptyBody =>
       'Server kamu akan muncul di sini. Versi ini belum bisa menambah server.';
+
+  @override
+  String get homeErrorTitle => 'Daftar server gagal dimuat';
+
+  @override
+  String get homeErrorBody =>
+      'Daftar yang tersimpan di HP ini tidak bisa dibaca.';
+
+  @override
+  String get retryAction => 'Coba lagi';
 }

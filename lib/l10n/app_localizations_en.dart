@@ -18,4 +18,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeEmptyBody =>
       'Your servers will appear here. Adding one is not available in this version yet.';
+
+  @override
+  String get homeErrorTitle => 'Could not load your servers';
+
+  @override
+  String get homeErrorBody => 'The list saved on this phone could not be read.';
+
+  @override
+  String get retryAction => 'Try again';
 }

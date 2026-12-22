@@ -112,6 +112,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your servers will appear here. Adding one is not available in this version yet.'**
   String get homeEmptyBody;
+
+  /// Heading on the home screen when the local server list cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your servers'**
+  String get homeErrorTitle;
+
+  /// Explanation below the home screen error heading.
+  ///
+  /// In en, this message translates to:
+  /// **'The list saved on this phone could not be read.'**
+  String get homeErrorBody;
+
+  /// Button that repeats an action that failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retryAction;
 }
 
 class _AppLocalizationsDelegate

@@ -11,5 +11,17 @@
   "homeEmptyBody": "Your servers will appear here. Adding one is not available in this version yet.",
   "@homeEmptyBody": {
     "description": "Explanation below the empty home screen heading."
+  },
+  "homeErrorTitle": "Could not load your servers",
+  "@homeErrorTitle": {
+    "description": "Heading on the home screen when the local server list cannot be read."
+  },
+  "homeErrorBody": "The list saved on this phone could not be read.",
+  "@homeErrorBody": {
+    "description": "Explanation below the home screen error heading."
+  },
+  "retryAction": "Try again",
+  "@retryAction": {
+    "description": "Button that repeats an action that failed."
   }
 }

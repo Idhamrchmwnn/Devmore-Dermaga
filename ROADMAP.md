@@ -5,7 +5,7 @@ Satu sesi mengerjakan satu tugas, dari atas ke bawah.
 ## MVP (Coolify)
 
 - [x] 1. Kerangka Flutter, analisis kode, tes, CI, LICENSE
-- [ ] 2. Brankas kunci dan daftar server
+- [x] 2. Brankas kunci dan daftar server
 - [ ] 3. Layar tambah server dan uji koneksi
 - [ ] 4. Adaptor Coolify dan tesnya
 - [ ] 5. Daftar aplikasi dan status
@@ -24,3 +24,4 @@ Hanya Idham yang mencentang kotak ini, setelah mencoba APK di HP.
 ## Catatan sesi
 
 - 2026-12-22: Tugas 1 selesai. Untuk tugas 3, tambahkan izin `INTERNET` ke manifest utama (templat Flutter hanya memberinya ke build debug dan profile). Untuk tugas 10, build release masih memakai kunci debug.
+- 2026-12-22: Tugas 2 selesai. `ServerRepository.add` dan `remove` sudah ada tetapi belum punya layar; keduanya masuk tugas 3. Enkripsi Keystore belum teruji di HP, karena tes memakai penyimpanan tiruan.

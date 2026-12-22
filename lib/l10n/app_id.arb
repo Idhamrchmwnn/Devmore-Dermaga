@@ -2,5 +2,8 @@
   "@@locale": "id",
   "appTitle": "Dermaga",
   "homeEmptyTitle": "Belum ada server",
-  "homeEmptyBody": "Server kamu akan muncul di sini. Versi ini belum bisa menambah server."
+  "homeEmptyBody": "Server kamu akan muncul di sini. Versi ini belum bisa menambah server.",
+  "homeErrorTitle": "Daftar server gagal dimuat",
+  "homeErrorBody": "Daftar yang tersimpan di HP ini tidak bisa dibaca.",
+  "retryAction": "Coba lagi"
 }
