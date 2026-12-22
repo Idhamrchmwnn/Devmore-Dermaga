@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appTitle": "Dermaga",
+  "@appTitle": {
+    "description": "Application name. Do not translate."
+  },
+  "homeEmptyTitle": "No servers yet",
+  "@homeEmptyTitle": {
+    "description": "Heading on the home screen when no server has been added."
+  },
+  "homeEmptyBody": "Your servers will appear here. Adding one is not available in this version yet.",
+  "@homeEmptyBody": {
+    "description": "Explanation below the empty home screen heading."
+  }
+}

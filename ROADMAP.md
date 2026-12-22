@@ -1,0 +1,26 @@
+# Roadmap Dermaga
+
+Satu sesi mengerjakan satu tugas, dari atas ke bawah.
+
+## MVP (Coolify)
+
+- [x] 1. Kerangka Flutter, analisis kode, tes, CI, LICENSE
+- [ ] 2. Brankas kunci dan daftar server
+- [ ] 3. Layar tambah server dan uji koneksi
+- [ ] 4. Adaptor Coolify dan tesnya
+- [ ] 5. Daftar aplikasi dan status
+- [ ] 6. Detail aplikasi, deploy, dan restart dengan konfirmasi serta biometrik
+- [ ] 7. Riwayat deployment
+- [ ] 8. Log opsional, dengan penjelasan risikonya
+- [ ] 9. Cek latar dan notifikasi deployment gagal
+- [ ] 10. README, CONTRIBUTING, SECURITY, dan build APK
+
+## Persetujuan
+
+Hanya Idham yang mencentang kotak ini, setelah mencoba APK di HP.
+
+- [ ] Disetujui Idham: lanjut ke aplikasi berikutnya
+
+## Catatan sesi
+
+- 2026-12-22: Tugas 1 selesai. Untuk tugas 3, tambahkan izin `INTERNET` ke manifest utama (templat Flutter hanya memberinya ke build debug dan profile). Untuk tugas 10, build release masih memakai kunci debug.
