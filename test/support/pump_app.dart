@@ -1,4 +1,5 @@
 import 'package:dermaga/src/app.dart';
+import 'package:dermaga/src/apps/app_providers.dart';
 import 'package:dermaga/src/servers/server_providers.dart';
 import 'package:dermaga/src/storage/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fake_connection_tester.dart';
+import 'fake_platform_adapter.dart';
 import 'fake_token_vault.dart';
 import 'memory_database.dart';
 
@@ -15,6 +17,7 @@ Future<void> pumpApp(
   AppDatabase? database,
   FakeTokenVault? vault,
   FakeConnectionTester? connectionTester,
+  FakePlatformAdapter? adapter,
 }) async {
   final appDatabase = database ?? memoryDatabase();
   addTearDown(appDatabase.close);
@@ -28,6 +31,9 @@ Future<void> pumpApp(
         tokenVaultProvider.overrideWithValue(vault ?? FakeTokenVault()),
         connectionTesterProvider.overrideWithValue(
           connectionTester ?? FakeConnectionTester(),
+        ),
+        platformAdapterFactoryProvider.overrideWithValue(
+          (_, _) => adapter ?? FakePlatformAdapter(),
         ),
       ],
       child: const DermagaApp(),

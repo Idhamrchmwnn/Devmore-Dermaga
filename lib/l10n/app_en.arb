@@ -237,5 +237,79 @@
   "cancelAction": "Cancel",
   "@cancelAction": {
     "description": "Button that closes a dialog without doing anything."
+  },
+  "refreshAction": "Refresh",
+  "@refreshAction": {
+    "description": "Tooltip of the button that loads the app list again."
+  },
+  "appsEmptyTitle": "No apps found",
+  "@appsEmptyTitle": {
+    "description": "Heading when a server has no apps."
+  },
+  "appsEmptyBody": "This token only sees applications in its own Coolify team. Databases and services are not shown here.",
+  "@appsEmptyBody": {
+    "description": "Explanation below the empty app list heading."
+  },
+  "appsErrorTitle": "Could not load the apps",
+  "@appsErrorTitle": {
+    "description": "Heading when the apps of a server cannot be loaded."
+  },
+  "appsOutdated": "The status below may be out of date. {reason}",
+  "@appsOutdated": {
+    "description": "Shown above the app list when updating it failed. The reason is one or more full sentences.",
+    "placeholders": {
+      "reason": {
+        "type": "String",
+        "example": "The server took too long to answer."
+      }
+    }
+  },
+  "serverBusy": "The server is receiving too many requests. Wait a moment, then try again.",
+  "@serverBusy": {
+    "description": "Failure when the server limits requests."
+  },
+  "tokenUnavailable": "The token for this server could not be read on this phone. If trying again does not help, remove the server and add it again.",
+  "@tokenUnavailable": {
+    "description": "Failure when the saved token is missing or cannot be decrypted."
+  },
+  "appStateRunning": "Running",
+  "@appStateRunning": {
+    "description": "App status."
+  },
+  "appStateStarting": "Starting",
+  "@appStateStarting": {
+    "description": "App status."
+  },
+  "appStateRestarting": "Restarting",
+  "@appStateRestarting": {
+    "description": "App status."
+  },
+  "appStateDegraded": "Partly running",
+  "@appStateDegraded": {
+    "description": "App status when only some containers work."
+  },
+  "appStatePaused": "Paused",
+  "@appStatePaused": {
+    "description": "App status."
+  },
+  "appStateStopped": "Stopped",
+  "@appStateStopped": {
+    "description": "App status."
+  },
+  "appStateUnknown": "Status unknown",
+  "@appStateUnknown": {
+    "description": "App status when the server did not report a known one."
+  },
+  "appHealthHealthy": "Healthy",
+  "@appHealthHealthy": {
+    "description": "Health check result, shown after the app status."
+  },
+  "appHealthUnhealthy": "Unhealthy",
+  "@appHealthUnhealthy": {
+    "description": "Health check result, shown after the app status."
+  },
+  "appHealthStarting": "Checking health",
+  "@appHealthStarting": {
+    "description": "Health check result, shown after the app status."
   }
 }

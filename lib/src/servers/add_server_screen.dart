@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../ui/notice.dart';
 import 'connection_tester.dart';
 import 'server.dart';
 import 'server_address.dart';
@@ -182,7 +183,7 @@ class _AddServerScreenState extends ConsumerState<AddServerScreen> {
                     if (uri?.scheme != 'http') return const SizedBox.shrink();
                     return Padding(
                       padding: const EdgeInsets.only(top: 8),
-                      child: _Notice(
+                      child: Notice(
                         icon: Icons.lock_open_outlined,
                         text: l10n.httpWarning,
                       ),
@@ -219,7 +220,7 @@ class _AddServerScreenState extends ConsumerState<AddServerScreen> {
                 ),
                 const SizedBox(height: 24),
                 if (failureMessage != null) ...[
-                  _Notice(
+                  Notice(
                     key: _failureKey,
                     icon: Icons.error_outline,
                     text: failureMessage,
@@ -300,44 +301,6 @@ class _TokenGuide extends StatelessWidget {
               child: Text('${index + 1}. $step'),
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _Notice extends StatelessWidget {
-  const _Notice({super.key, required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-
-    return Semantics(
-      liveRegion: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.errorContainer,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, color: colors.onErrorContainer),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  text,
-                  style: TextStyle(color: colors.onErrorContainer),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

@@ -194,4 +194,60 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cancelAction => 'Batal';
+
+  @override
+  String get refreshAction => 'Perbarui';
+
+  @override
+  String get appsEmptyTitle => 'Tidak ada aplikasi';
+
+  @override
+  String get appsEmptyBody =>
+      'Token ini hanya melihat aplikasi di tim Coolify-nya sendiri. Database dan service tidak ditampilkan di sini.';
+
+  @override
+  String get appsErrorTitle => 'Daftar aplikasi gagal dimuat';
+
+  @override
+  String appsOutdated(String reason) {
+    return 'Status di bawah mungkin sudah lama. $reason';
+  }
+
+  @override
+  String get serverBusy =>
+      'Server menerima terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.';
+
+  @override
+  String get tokenUnavailable =>
+      'Token untuk server ini tidak bisa dibaca di HP ini. Kalau mencoba lagi tidak membantu, hapus server ini lalu tambahkan lagi.';
+
+  @override
+  String get appStateRunning => 'Berjalan';
+
+  @override
+  String get appStateStarting => 'Sedang dimulai';
+
+  @override
+  String get appStateRestarting => 'Sedang dimulai ulang';
+
+  @override
+  String get appStateDegraded => 'Berjalan sebagian';
+
+  @override
+  String get appStatePaused => 'Dijeda';
+
+  @override
+  String get appStateStopped => 'Berhenti';
+
+  @override
+  String get appStateUnknown => 'Status tidak diketahui';
+
+  @override
+  String get appHealthHealthy => 'Sehat';
+
+  @override
+  String get appHealthUnhealthy => 'Tidak sehat';
+
+  @override
+  String get appHealthStarting => 'Memeriksa kesehatan';
 }

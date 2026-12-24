@@ -51,5 +51,22 @@
   "removeServerBody": "Server ini dan tokennya akan dihapus dari HP ini. Tidak ada yang berubah di server. Tokennya tetap berlaku sampai kamu mencabutnya di Coolify.",
   "removeServerConfirm": "Hapus",
   "removeServerFailed": "{name} gagal dihapus",
-  "cancelAction": "Batal"
+  "cancelAction": "Batal",
+  "refreshAction": "Perbarui",
+  "appsEmptyTitle": "Tidak ada aplikasi",
+  "appsEmptyBody": "Token ini hanya melihat aplikasi di tim Coolify-nya sendiri. Database dan service tidak ditampilkan di sini.",
+  "appsErrorTitle": "Daftar aplikasi gagal dimuat",
+  "appsOutdated": "Status di bawah mungkin sudah lama. {reason}",
+  "serverBusy": "Server menerima terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.",
+  "tokenUnavailable": "Token untuk server ini tidak bisa dibaca di HP ini. Kalau mencoba lagi tidak membantu, hapus server ini lalu tambahkan lagi.",
+  "appStateRunning": "Berjalan",
+  "appStateStarting": "Sedang dimulai",
+  "appStateRestarting": "Sedang dimulai ulang",
+  "appStateDegraded": "Berjalan sebagian",
+  "appStatePaused": "Dijeda",
+  "appStateStopped": "Berhenti",
+  "appStateUnknown": "Status tidak diketahui",
+  "appHealthHealthy": "Sehat",
+  "appHealthUnhealthy": "Tidak sehat",
+  "appHealthStarting": "Memeriksa kesehatan"
 }

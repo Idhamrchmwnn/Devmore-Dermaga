@@ -406,6 +406,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancelAction;
+
+  /// Tooltip of the button that loads the app list again.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refreshAction;
+
+  /// Heading when a server has no apps.
+  ///
+  /// In en, this message translates to:
+  /// **'No apps found'**
+  String get appsEmptyTitle;
+
+  /// Explanation below the empty app list heading.
+  ///
+  /// In en, this message translates to:
+  /// **'This token only sees applications in its own Coolify team. Databases and services are not shown here.'**
+  String get appsEmptyBody;
+
+  /// Heading when the apps of a server cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the apps'**
+  String get appsErrorTitle;
+
+  /// Shown above the app list when updating it failed. The reason is one or more full sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The status below may be out of date. {reason}'**
+  String appsOutdated(String reason);
+
+  /// Failure when the server limits requests.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is receiving too many requests. Wait a moment, then try again.'**
+  String get serverBusy;
+
+  /// Failure when the saved token is missing or cannot be decrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'The token for this server could not be read on this phone. If trying again does not help, remove the server and add it again.'**
+  String get tokenUnavailable;
+
+  /// App status.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get appStateRunning;
+
+  /// App status.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting'**
+  String get appStateStarting;
+
+  /// App status.
+  ///
+  /// In en, this message translates to:
+  /// **'Restarting'**
+  String get appStateRestarting;
+
+  /// App status when only some containers work.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly running'**
+  String get appStateDegraded;
+
+  /// App status.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get appStatePaused;
+
+  /// App status.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get appStateStopped;
+
+  /// App status when the server did not report a known one.
+  ///
+  /// In en, this message translates to:
+  /// **'Status unknown'**
+  String get appStateUnknown;
+
+  /// Health check result, shown after the app status.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get appHealthHealthy;
+
+  /// Health check result, shown after the app status.
+  ///
+  /// In en, this message translates to:
+  /// **'Unhealthy'**
+  String get appHealthUnhealthy;
+
+  /// Health check result, shown after the app status.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking health'**
+  String get appHealthStarting;
 }
 
 class _AppLocalizationsDelegate

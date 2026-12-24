@@ -2,10 +2,14 @@ import 'package:dermaga/src/servers/token_vault.dart';
 
 class FakeTokenVault implements TokenVault {
   final Map<String, String> tokens = {};
+  Object? readError;
   Object? deleteError;
 
   @override
-  Future<String?> read(String serverId) async => tokens[serverId];
+  Future<String?> read(String serverId) async {
+    if (readError case final error?) throw error;
+    return tokens[serverId];
+  }
 
   @override
   Future<void> write(String serverId, String token) async {

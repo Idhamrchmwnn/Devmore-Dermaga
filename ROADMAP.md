@@ -8,7 +8,7 @@ Satu sesi mengerjakan satu tugas, dari atas ke bawah.
 - [x] 2. Brankas kunci dan daftar server
 - [x] 3. Layar tambah server dan uji koneksi
 - [x] 4. Adaptor Coolify dan tesnya
-- [ ] 5. Daftar aplikasi dan status
+- [x] 5. Daftar aplikasi dan status
 - [ ] 6. Detail aplikasi, deploy, dan restart dengan konfirmasi serta biometrik
 - [ ] 7. Riwayat deployment
 - [ ] 8. Log opsional, dengan penjelasan risikonya
@@ -27,3 +27,4 @@ Hanya Idham yang mencentang kotak ini, setelah mencoba APK di HP.
 - 2026-12-22: Tugas 2 selesai. `ServerRepository.add` dan `remove` sudah ada tetapi belum punya layar; keduanya masuk tugas 3. Enkripsi Keystore belum teruji di HP, karena tes memakai penyimpanan tiruan.
 - 2026-12-22: Tugas 3 selesai, termasuk menghapus server dari HP. Uji koneksi memakai `GET /api/v1/version`, jadi hanya membuktikan izin `read`; izin `deploy` baru ketahuan saat deploy pertama. Koneksi ke server sungguhan belum teruji. Kalau nanti `targetSdk` naik ke 37, alamat LAN butuh izin `ACCESS_LOCAL_NETWORK`.
 - 2026-12-24: Tugas 4 selesai. Adaptor belum dipakai layar mana pun; tugas 5 mulai dari `listApps`. Tes memakai respons tiruan yang mengikuti OpenAPI dan kode sumber Coolify v4.x, jadi server sungguhan dan versi Coolify lama belum teruji. Deploy bisa dijawab 200 walaupun ditolak (`PlatformFailure.rejected`). Setelah `timedOut` atau `unreachable`, jangan ulangi deploy atau restart otomatis, karena server mungkin sudah menerimanya.
+- 2026-12-24: Tugas 5 selesai. Ketuk server untuk melihat aplikasinya; status diperbarui saat layar dibuka, ditarik, atau saat kembali ke Dermaga, bukan terus-menerus. Baris aplikasi belum bisa diketuk; detailnya masuk tugas 6. Kalau token hilang dari Keystore, server harus dihapus lalu ditambah lagi karena belum ada layar ubah server. Server sungguhan dan tampilan di HP belum teruji. Proses `flutter test` bisa menggantung setelah ada tes widget yang gagal, jadi jalankan dengan batas waktu.

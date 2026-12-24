@@ -194,4 +194,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancelAction => 'Cancel';
+
+  @override
+  String get refreshAction => 'Refresh';
+
+  @override
+  String get appsEmptyTitle => 'No apps found';
+
+  @override
+  String get appsEmptyBody =>
+      'This token only sees applications in its own Coolify team. Databases and services are not shown here.';
+
+  @override
+  String get appsErrorTitle => 'Could not load the apps';
+
+  @override
+  String appsOutdated(String reason) {
+    return 'The status below may be out of date. $reason';
+  }
+
+  @override
+  String get serverBusy =>
+      'The server is receiving too many requests. Wait a moment, then try again.';
+
+  @override
+  String get tokenUnavailable =>
+      'The token for this server could not be read on this phone. If trying again does not help, remove the server and add it again.';
+
+  @override
+  String get appStateRunning => 'Running';
+
+  @override
+  String get appStateStarting => 'Starting';
+
+  @override
+  String get appStateRestarting => 'Restarting';
+
+  @override
+  String get appStateDegraded => 'Partly running';
+
+  @override
+  String get appStatePaused => 'Paused';
+
+  @override
+  String get appStateStopped => 'Stopped';
+
+  @override
+  String get appStateUnknown => 'Status unknown';
+
+  @override
+  String get appHealthHealthy => 'Healthy';
+
+  @override
+  String get appHealthUnhealthy => 'Unhealthy';
+
+  @override
+  String get appHealthStarting => 'Checking health';
 }
