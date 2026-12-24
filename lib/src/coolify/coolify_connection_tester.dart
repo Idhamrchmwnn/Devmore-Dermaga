@@ -1,10 +1,8 @@
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:http/http.dart' as http;
 
+import '../platform/platform_adapter.dart';
 import '../servers/connection_tester.dart';
+import 'coolify_client.dart';
 
 /// Calls `GET /api/v1/version`, which needs a token with the `read` permission.
 ///
@@ -23,85 +21,42 @@ class CoolifyConnectionTester implements ConnectionTester {
 
   @override
   Future<ConnectionResult> test(Uri baseUrl, String token) async {
-    final request = http.Request('GET', baseUrl.resolve('/api/v1/version'))
-      ..headers['Authorization'] = 'Bearer $token'
-      // A redirect could send the token to another server.
-      ..followRedirects = false;
-
-    final client = createClient();
+    final client = CoolifyClient(
+      baseUrl: baseUrl,
+      token: token,
+      createClient: createClient,
+      timeout: timeout,
+    );
     try {
-      final response = await client
-          .send(request)
-          .then(http.Response.fromStream)
-          .timeout(timeout);
-      return _read(response, baseUrl);
-    } on TimeoutException {
-      return const ConnectionResult(ConnectionStatus.timedOut);
-    } on TlsException {
-      return const ConnectionResult(ConnectionStatus.secureConnectionFailed);
-    } on IOException {
-      return const ConnectionResult(ConnectionStatus.unreachable);
-    } on http.ClientException {
-      return const ConnectionResult(ConnectionStatus.unreachable);
-    } finally {
-      // Also aborts a request that is still running after a timeout.
-      client.close();
-    }
-  }
-
-  ConnectionResult _read(http.Response response, Uri baseUrl) {
-    final status = response.statusCode;
-    if (status == 200) {
-      final version = _version.firstMatch(response.body.trim())?.group(1);
+      final body = await client.send('GET', ['version']);
+      final version = _version.firstMatch(body.trim())?.group(1);
       return version == null
           ? const ConnectionResult(ConnectionStatus.notCoolify)
           : ConnectionResult(ConnectionStatus.connected, version: version);
+    } on PlatformException catch (e) {
+      return ConnectionResult(
+        _status(e.failure),
+        redirectTarget: e.redirectTarget,
+      );
     }
-    if (status >= 300 && status < 400) return _readRedirect(response, baseUrl);
-    if (status >= 500) {
-      return const ConnectionResult(ConnectionStatus.serverError);
-    }
-    return ConnectionResult(switch ((status, _message(response.body))) {
-      (401, _) || (400, 'Invalid token.') => ConnectionStatus.invalidToken,
-      (403, 'API is disabled.') => ConnectionStatus.apiDisabled,
-      (403, 'You are not allowed to access the API.') =>
-        ConnectionStatus.addressNotAllowed,
-      (403, final message?)
-          when message.startsWith('Missing required permissions') =>
-        ConnectionStatus.missingReadPermission,
-      (403, _) => ConnectionStatus.forbidden,
-      _ => ConnectionStatus.notCoolify,
-    });
   }
 
-  ConnectionResult _readRedirect(http.Response response, Uri baseUrl) {
-    final location = Uri.tryParse(response.headers['location'] ?? '');
-    final target = location == null ? baseUrl : baseUrl.resolveUri(location);
-    final isSameServer =
-        target.scheme == baseUrl.scheme &&
-        target.host == baseUrl.host &&
-        target.port == baseUrl.port;
-    if (isSameServer) {
-      return const ConnectionResult(ConnectionStatus.notCoolify);
-    }
-    return ConnectionResult(
-      ConnectionStatus.redirected,
-      redirectTarget: Uri(
-        scheme: target.scheme,
-        host: target.host,
-        port: target.hasPort ? target.port : null,
-      ),
-    );
-  }
-
-  String? _message(String body) {
-    try {
-      return switch (jsonDecode(body)) {
-        {'message': final String message} => message,
-        _ => null,
-      };
-    } on FormatException {
-      return null;
-    }
-  }
+  ConnectionStatus _status(PlatformFailure failure) => switch (failure) {
+    PlatformFailure.invalidToken => ConnectionStatus.invalidToken,
+    PlatformFailure.missingPermission => ConnectionStatus.missingReadPermission,
+    PlatformFailure.apiDisabled => ConnectionStatus.apiDisabled,
+    PlatformFailure.addressNotAllowed => ConnectionStatus.addressNotAllowed,
+    PlatformFailure.forbidden => ConnectionStatus.forbidden,
+    PlatformFailure.redirected => ConnectionStatus.redirected,
+    PlatformFailure.serverError => ConnectionStatus.serverError,
+    PlatformFailure.secureConnectionFailed =>
+      ConnectionStatus.secureConnectionFailed,
+    PlatformFailure.timedOut => ConnectionStatus.timedOut,
+    PlatformFailure.unreachable => ConnectionStatus.unreachable,
+    PlatformFailure.notFound ||
+    PlatformFailure.busy ||
+    PlatformFailure.rejected ||
+    PlatformFailure.appNotRunning ||
+    PlatformFailure.unexpectedResponse => ConnectionStatus.notCoolify,
+  };
 }
