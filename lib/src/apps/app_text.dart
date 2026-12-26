@@ -51,3 +51,32 @@ String appListFailureText(
   },
   _ => l10n.tokenUnavailable,
 };
+
+/// Explains why the status of one app could not be loaded.
+String appStatusFailureText(AppLocalizations l10n, Object error) =>
+    switch (error) {
+      PlatformException(failure: PlatformFailure.notFound) => l10n.appNotFound,
+      _ => appListFailureText(l10n, error),
+    };
+
+/// Explains why a deploy or restart failed, and warns when it may have started
+/// anyway.
+String appActionFailureText(AppLocalizations l10n, Object error) {
+  if (error is! PlatformException) return l10n.tokenUnavailable;
+  return switch (error.failure) {
+    PlatformFailure.missingPermission => l10n.actionMissingPermission,
+    PlatformFailure.forbidden => l10n.actionForbidden,
+    PlatformFailure.rejected => switch (error.serverMessage) {
+      final message? => l10n.actionRejected(message),
+      null => l10n.actionForbidden,
+    },
+    // A proxy can also answer 502 or 504 after passing the request on.
+    PlatformFailure.timedOut ||
+    PlatformFailure.unreachable ||
+    PlatformFailure.serverError ||
+    PlatformFailure.unexpectedResponse => l10n.actionUncertain(
+      appStatusFailureText(l10n, error),
+    ),
+    _ => appStatusFailureText(l10n, error),
+  };
+}

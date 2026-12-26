@@ -6,7 +6,9 @@ import '../platform/platform_adapter.dart';
 import '../servers/server.dart';
 import '../ui/message_view.dart';
 import '../ui/notice.dart';
+import 'app_detail_screen.dart';
 import 'app_providers.dart';
+import 'app_status_icon.dart';
 import 'app_text.dart';
 
 class AppListScreen extends ConsumerStatefulWidget {
@@ -44,6 +46,16 @@ class _AppListScreenState extends ConsumerState<AppListScreen> {
     }
   }
 
+  Future<void> _open(PlatformApp app) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => AppDetailScreen(server: widget.server, app: app),
+      ),
+    );
+    // A deploy or restart may have changed the status.
+    if (mounted) await _refresh();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -66,6 +78,7 @@ class _AppListScreenState extends ConsumerState<AppListScreen> {
           failure: apps.error,
           isLoading: apps.isLoading,
           onRefresh: _refresh,
+          onOpen: _open,
         ),
         AsyncValue(isLoading: true) => const Center(
           child: CircularProgressIndicator(),
@@ -90,6 +103,7 @@ class _LoadedApps extends StatelessWidget {
     required this.failure,
     required this.isLoading,
     required this.onRefresh,
+    required this.onOpen,
   });
 
   final List<PlatformApp> apps;
@@ -98,6 +112,7 @@ class _LoadedApps extends StatelessWidget {
   final Object? failure;
   final bool isLoading;
   final Future<void> Function() onRefresh;
+  final void Function(PlatformApp app) onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -142,8 +157,11 @@ class _LoadedApps extends StatelessWidget {
                     top: false,
                     sliver: SliverList.builder(
                       itemCount: apps.length,
-                      itemBuilder: (context, index) =>
-                          _AppTile(key: ValueKey(apps[index].id), apps[index]),
+                      itemBuilder: (context, index) => _AppTile(
+                        apps[index],
+                        key: ValueKey(apps[index].id),
+                        onTap: () => onOpen(apps[index]),
+                      ),
                     ),
                   ),
               ],
@@ -156,45 +174,18 @@ class _LoadedApps extends StatelessWidget {
 }
 
 class _AppTile extends StatelessWidget {
-  const _AppTile(this.app, {super.key});
+  const _AppTile(this.app, {super.key, required this.onTap});
 
   final PlatformApp app;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    // The text below says the same, so color is never the only sign.
-    final (icon, color) = switch (app.status) {
-      AppStatus(state: AppState.stopped) => (
-        Icons.stop_circle_outlined,
-        colors.onSurfaceVariant,
-      ),
-      AppStatus(state: AppState.degraded) ||
-      AppStatus(
-        health: AppHealth.unhealthy,
-      ) => (Icons.error_outline, colors.error),
-      AppStatus(state: AppState.running) => (
-        Icons.check_circle_outline,
-        colors.primary,
-      ),
-      AppStatus(state: AppState.starting || AppState.restarting) => (
-        Icons.pending_outlined,
-        colors.onSurfaceVariant,
-      ),
-      AppStatus(state: AppState.paused) => (
-        Icons.pause_circle_outline,
-        colors.onSurfaceVariant,
-      ),
-      AppStatus(state: AppState.unknown) => (
-        Icons.help_outline,
-        colors.onSurfaceVariant,
-      ),
-    };
-
     return ListTile(
-      leading: Icon(icon, color: color),
+      leading: AppStatusIcon(app.status),
       title: Text(app.name),
       subtitle: Text(appStatusText(AppLocalizations.of(context), app.status)),
+      onTap: onTap,
     );
   }
 }

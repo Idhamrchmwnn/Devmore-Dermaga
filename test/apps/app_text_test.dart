@@ -54,6 +54,39 @@ void main() {
     });
   }
 
+  for (final locale in AppLocalizations.supportedLocales) {
+    final l10n = lookupAppLocalizations(locale);
+
+    test('warns that a request may have arrived in $locale', () {
+      // Every other failure means that the server did not start anything.
+      const uncertain = {
+        PlatformFailure.timedOut,
+        PlatformFailure.unreachable,
+        PlatformFailure.serverError,
+        PlatformFailure.unexpectedResponse,
+      };
+      final warning = l10n.actionUncertain('').trim();
+
+      for (final failure in PlatformFailure.values) {
+        expect(
+          appActionFailureText(
+            l10n,
+            PlatformException(
+              failure,
+              redirectTarget: Uri.parse('https://new.example.com'),
+            ),
+          ).contains(warning),
+          uncertain.contains(failure),
+          reason: failure.name,
+        );
+      }
+      expect(
+        appActionFailureText(l10n, StateError('keystore')),
+        l10n.tokenUnavailable,
+      );
+    });
+  }
+
   final english = lookupAppLocalizations(const Locale('en'));
 
   test('leaves out the old health of a stopped app', () {
@@ -71,5 +104,35 @@ void main() {
       appStatusText(english, const AppStatus(AppState.running)),
       'Running',
     );
+  });
+
+  test('asks for the deploy permission when an action needs it', () {
+    expect(
+      appActionFailureText(
+        english,
+        const PlatformException(PlatformFailure.missingPermission),
+      ),
+      contains('no deploy permission'),
+    );
+  });
+
+  test('repeats why the server refused an action', () {
+    expect(
+      appActionFailureText(
+        english,
+        const PlatformException(
+          PlatformFailure.rejected,
+          serverMessage: 'Unauthorized to deploy this application.',
+        ),
+      ),
+      contains('Unauthorized to deploy this application.'),
+    );
+  });
+
+  test('says so when an app is gone from the server', () {
+    const gone = PlatformException(PlatformFailure.notFound);
+
+    expect(appStatusFailureText(english, gone), english.appNotFound);
+    expect(appActionFailureText(english, gone), english.appNotFound);
   });
 }

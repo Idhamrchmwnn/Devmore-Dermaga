@@ -311,5 +311,155 @@
   "appHealthStarting": "Checking health",
   "@appHealthStarting": {
     "description": "Health check result, shown after the app status."
+  },
+  "deployAction": "Deploy",
+  "@deployAction": {
+    "description": "Button that deploys an app, and the button that confirms it."
+  },
+  "deployTitle": "Deploy {app}?",
+  "@deployTitle": {
+    "description": "Title of the deploy confirmation.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "blog"
+      }
+    }
+  },
+  "deployBody": "{server} will build this app again and replace the version that is running now.",
+  "@deployBody": {
+    "description": "Body of the deploy confirmation.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "Home lab"
+      }
+    }
+  },
+  "deployAuthReason": "Deploy {app} on {server}",
+  "@deployAuthReason": {
+    "description": "Shown in the system prompt for biometrics or the screen lock.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "blog"
+      },
+      "server": {
+        "type": "String",
+        "example": "Home lab"
+      }
+    }
+  },
+  "deployQueued": "Deployment queued. The status can take a few minutes to change.",
+  "@deployQueued": {
+    "description": "Shown after the server accepted a deploy."
+  },
+  "restartAction": "Restart",
+  "@restartAction": {
+    "description": "Button that restarts an app, and the button that confirms it."
+  },
+  "restartTitle": "Restart {app}?",
+  "@restartTitle": {
+    "description": "Title of the restart confirmation.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "blog"
+      }
+    }
+  },
+  "restartBody": "{server} will restart this app without deploying new code. The app may be unavailable for a moment.",
+  "@restartBody": {
+    "description": "Body of the restart confirmation.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "Home lab"
+      }
+    }
+  },
+  "restartAuthReason": "Restart {app} on {server}",
+  "@restartAuthReason": {
+    "description": "Shown in the system prompt for biometrics or the screen lock.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "blog"
+      },
+      "server": {
+        "type": "String",
+        "example": "Home lab"
+      }
+    }
+  },
+  "restartQueued": "Restart queued. The status can take a moment to change.",
+  "@restartQueued": {
+    "description": "Shown after the server accepted a restart."
+  },
+  "authTitle": "Confirm it is you",
+  "@authTitle": {
+    "description": "Title of the system prompt. At most 60 characters."
+  },
+  "authHint": "Use your fingerprint, face, or screen lock",
+  "@authHint": {
+    "description": "Hint in the system prompt. At most 60 characters."
+  },
+  "authNotSetUp": "Set up a screen lock on this phone first. Dermaga asks for it before every deploy and restart. Nothing was sent to the server.",
+  "@authNotSetUp": {
+    "description": "Shown when the phone has no screen lock or biometrics."
+  },
+  "authLockedOut": "Too many attempts. Lock your phone and unlock it with your PIN, pattern, or password, then try again. Nothing was sent to the server.",
+  "@authLockedOut": {
+    "description": "Shown when the phone blocks biometrics for a while."
+  },
+  "authFailed": "This phone could not confirm that it is you. Nothing was sent to the server.",
+  "@authFailed": {
+    "description": "Shown when the system prompt failed."
+  },
+  "actionMissingPermission": "This token has no deploy permission. Create one with read and deploy in Coolify, then remove this server from Dermaga and add it again.",
+  "@actionMissingPermission": {
+    "description": "Failure of a deploy or restart. Keep permission names in English."
+  },
+  "actionForbidden": "The server refused. The token's owner may not be allowed to deploy this app, or a firewall or proxy in front of Coolify may be blocking it.",
+  "@actionForbidden": {
+    "description": "Failure of a deploy or restart."
+  },
+  "actionRejected": "The server refused: {message}",
+  "@actionRejected": {
+    "description": "Failure of a deploy or restart. The message comes from the server, usually in English.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Unauthorized to deploy this application."
+      }
+    }
+  },
+  "actionUncertain": "{reason} The server may have received the request anyway, so check in Coolify before trying again.",
+  "@actionUncertain": {
+    "description": "Failure of a deploy or restart that may have started. The reason is one or more full sentences.",
+    "placeholders": {
+      "reason": {
+        "type": "String",
+        "example": "The server took too long to answer."
+      }
+    }
+  },
+  "actionResultFor": "{app}: {message}",
+  "@actionResultFor": {
+    "description": "Result of a deploy or restart, shown after leaving the screen of the app.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "blog"
+      },
+      "message": {
+        "type": "String",
+        "example": "Deployment queued."
+      }
+    }
+  },
+  "appNotFound": "This app is not on the server anymore, or this token cannot see it.",
+  "@appNotFound": {
+    "description": "Failure when the server does not know the app."
   }
 }

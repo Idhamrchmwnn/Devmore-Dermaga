@@ -508,6 +508,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checking health'**
   String get appHealthStarting;
+
+  /// Button that deploys an app, and the button that confirms it.
+  ///
+  /// In en, this message translates to:
+  /// **'Deploy'**
+  String get deployAction;
+
+  /// Title of the deploy confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Deploy {app}?'**
+  String deployTitle(String app);
+
+  /// Body of the deploy confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'{server} will build this app again and replace the version that is running now.'**
+  String deployBody(String server);
+
+  /// Shown in the system prompt for biometrics or the screen lock.
+  ///
+  /// In en, this message translates to:
+  /// **'Deploy {app} on {server}'**
+  String deployAuthReason(String app, String server);
+
+  /// Shown after the server accepted a deploy.
+  ///
+  /// In en, this message translates to:
+  /// **'Deployment queued. The status can take a few minutes to change.'**
+  String get deployQueued;
+
+  /// Button that restarts an app, and the button that confirms it.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get restartAction;
+
+  /// Title of the restart confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart {app}?'**
+  String restartTitle(String app);
+
+  /// Body of the restart confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'{server} will restart this app without deploying new code. The app may be unavailable for a moment.'**
+  String restartBody(String server);
+
+  /// Shown in the system prompt for biometrics or the screen lock.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart {app} on {server}'**
+  String restartAuthReason(String app, String server);
+
+  /// Shown after the server accepted a restart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart queued. The status can take a moment to change.'**
+  String get restartQueued;
+
+  /// Title of the system prompt. At most 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it is you'**
+  String get authTitle;
+
+  /// Hint in the system prompt. At most 60 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your fingerprint, face, or screen lock'**
+  String get authHint;
+
+  /// Shown when the phone has no screen lock or biometrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a screen lock on this phone first. Dermaga asks for it before every deploy and restart. Nothing was sent to the server.'**
+  String get authNotSetUp;
+
+  /// Shown when the phone blocks biometrics for a while.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Lock your phone and unlock it with your PIN, pattern, or password, then try again. Nothing was sent to the server.'**
+  String get authLockedOut;
+
+  /// Shown when the system prompt failed.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone could not confirm that it is you. Nothing was sent to the server.'**
+  String get authFailed;
+
+  /// Failure of a deploy or restart. Keep permission names in English.
+  ///
+  /// In en, this message translates to:
+  /// **'This token has no deploy permission. Create one with read and deploy in Coolify, then remove this server from Dermaga and add it again.'**
+  String get actionMissingPermission;
+
+  /// Failure of a deploy or restart.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused. The token\'s owner may not be allowed to deploy this app, or a firewall or proxy in front of Coolify may be blocking it.'**
+  String get actionForbidden;
+
+  /// Failure of a deploy or restart. The message comes from the server, usually in English.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused: {message}'**
+  String actionRejected(String message);
+
+  /// Failure of a deploy or restart that may have started. The reason is one or more full sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} The server may have received the request anyway, so check in Coolify before trying again.'**
+  String actionUncertain(String reason);
+
+  /// Result of a deploy or restart, shown after leaving the screen of the app.
+  ///
+  /// In en, this message translates to:
+  /// **'{app}: {message}'**
+  String actionResultFor(String app, String message);
+
+  /// Failure when the server does not know the app.
+  ///
+  /// In en, this message translates to:
+  /// **'This app is not on the server anymore, or this token cannot see it.'**
+  String get appNotFound;
 }
 
 class _AppLocalizationsDelegate

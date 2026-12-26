@@ -11,12 +11,44 @@ class FakePlatformAdapter implements PlatformAdapter {
 
   int listCalls = 0;
 
+  AppStatus status = const AppStatus(AppState.running, AppHealth.healthy);
+  Object? statusError;
+  int statusCalls = 0;
+
+  Object? actionError;
+
+  /// When set, [deploy] and [restart] stay in progress until this completes.
+  Completer<void>? actionGate;
+
+  final List<String> deployed = [];
+  final List<String> restarted = [];
+
   @override
   Future<List<PlatformApp>> listApps() async {
     listCalls++;
     await gate?.future;
     if (listError case final error?) throw error;
     return apps;
+  }
+
+  @override
+  Future<AppStatus> getStatus(String appId) async {
+    statusCalls++;
+    if (statusError case final error?) throw error;
+    return status;
+  }
+
+  @override
+  Future<String> deploy(String appId) => _act(deployed, appId);
+
+  @override
+  Future<String> restart(String appId) => _act(restarted, appId);
+
+  Future<String> _act(List<String> calls, String appId) async {
+    calls.add(appId);
+    await actionGate?.future;
+    if (actionError case final error?) throw error;
+    return 'dep1';
   }
 
   @override

@@ -1,5 +1,6 @@
 package com.devmore.dermaga
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// local_auth can only show its prompt in a FragmentActivity.
+class MainActivity : FlutterFragmentActivity()

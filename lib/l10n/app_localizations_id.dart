@@ -250,4 +250,93 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appHealthStarting => 'Memeriksa kesehatan';
+
+  @override
+  String get deployAction => 'Deploy';
+
+  @override
+  String deployTitle(String app) {
+    return 'Deploy $app?';
+  }
+
+  @override
+  String deployBody(String server) {
+    return '$server akan membangun ulang aplikasi ini dan mengganti versi yang sedang berjalan.';
+  }
+
+  @override
+  String deployAuthReason(String app, String server) {
+    return 'Deploy $app di $server';
+  }
+
+  @override
+  String get deployQueued =>
+      'Deployment masuk antrean. Statusnya bisa butuh beberapa menit untuk berubah.';
+
+  @override
+  String get restartAction => 'Mulai ulang';
+
+  @override
+  String restartTitle(String app) {
+    return 'Mulai ulang $app?';
+  }
+
+  @override
+  String restartBody(String server) {
+    return '$server akan memulai ulang aplikasi ini tanpa men-deploy kode baru. Aplikasinya mungkin tidak bisa diakses sebentar.';
+  }
+
+  @override
+  String restartAuthReason(String app, String server) {
+    return 'Mulai ulang $app di $server';
+  }
+
+  @override
+  String get restartQueued =>
+      'Mulai ulang masuk antrean. Statusnya bisa butuh waktu sebentar untuk berubah.';
+
+  @override
+  String get authTitle => 'Pastikan ini kamu';
+
+  @override
+  String get authHint => 'Pakai sidik jari, wajah, atau kunci layar';
+
+  @override
+  String get authNotSetUp =>
+      'Pasang kunci layar di HP ini dulu. Dermaga memintanya sebelum setiap deploy dan mulai ulang. Tidak ada yang dikirim ke server.';
+
+  @override
+  String get authLockedOut =>
+      'Terlalu banyak percobaan. Kunci HP kamu lalu buka dengan PIN, pola, atau sandi, kemudian coba lagi. Tidak ada yang dikirim ke server.';
+
+  @override
+  String get authFailed =>
+      'HP ini tidak bisa memastikan bahwa ini kamu. Tidak ada yang dikirim ke server.';
+
+  @override
+  String get actionMissingPermission =>
+      'Token ini tidak punya izin deploy. Buat token dengan izin read dan deploy di Coolify, lalu hapus server ini dari Dermaga dan tambahkan lagi.';
+
+  @override
+  String get actionForbidden =>
+      'Server menolak. Pemilik token ini mungkin tidak boleh men-deploy aplikasi ini, atau firewall maupun proxy di depan Coolify memblokirnya.';
+
+  @override
+  String actionRejected(String message) {
+    return 'Server menolak: $message';
+  }
+
+  @override
+  String actionUncertain(String reason) {
+    return '$reason Permintaannya mungkin tetap sampai ke server, jadi periksa di Coolify sebelum mencoba lagi.';
+  }
+
+  @override
+  String actionResultFor(String app, String message) {
+    return '$app: $message';
+  }
+
+  @override
+  String get appNotFound =>
+      'Aplikasi ini sudah tidak ada di server, atau token ini tidak bisa melihatnya.';
 }

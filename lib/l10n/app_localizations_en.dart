@@ -250,4 +250,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appHealthStarting => 'Checking health';
+
+  @override
+  String get deployAction => 'Deploy';
+
+  @override
+  String deployTitle(String app) {
+    return 'Deploy $app?';
+  }
+
+  @override
+  String deployBody(String server) {
+    return '$server will build this app again and replace the version that is running now.';
+  }
+
+  @override
+  String deployAuthReason(String app, String server) {
+    return 'Deploy $app on $server';
+  }
+
+  @override
+  String get deployQueued =>
+      'Deployment queued. The status can take a few minutes to change.';
+
+  @override
+  String get restartAction => 'Restart';
+
+  @override
+  String restartTitle(String app) {
+    return 'Restart $app?';
+  }
+
+  @override
+  String restartBody(String server) {
+    return '$server will restart this app without deploying new code. The app may be unavailable for a moment.';
+  }
+
+  @override
+  String restartAuthReason(String app, String server) {
+    return 'Restart $app on $server';
+  }
+
+  @override
+  String get restartQueued =>
+      'Restart queued. The status can take a moment to change.';
+
+  @override
+  String get authTitle => 'Confirm it is you';
+
+  @override
+  String get authHint => 'Use your fingerprint, face, or screen lock';
+
+  @override
+  String get authNotSetUp =>
+      'Set up a screen lock on this phone first. Dermaga asks for it before every deploy and restart. Nothing was sent to the server.';
+
+  @override
+  String get authLockedOut =>
+      'Too many attempts. Lock your phone and unlock it with your PIN, pattern, or password, then try again. Nothing was sent to the server.';
+
+  @override
+  String get authFailed =>
+      'This phone could not confirm that it is you. Nothing was sent to the server.';
+
+  @override
+  String get actionMissingPermission =>
+      'This token has no deploy permission. Create one with read and deploy in Coolify, then remove this server from Dermaga and add it again.';
+
+  @override
+  String get actionForbidden =>
+      'The server refused. The token\'s owner may not be allowed to deploy this app, or a firewall or proxy in front of Coolify may be blocking it.';
+
+  @override
+  String actionRejected(String message) {
+    return 'The server refused: $message';
+  }
+
+  @override
+  String actionUncertain(String reason) {
+    return '$reason The server may have received the request anyway, so check in Coolify before trying again.';
+  }
+
+  @override
+  String actionResultFor(String app, String message) {
+    return '$app: $message';
+  }
+
+  @override
+  String get appNotFound =>
+      'This app is not on the server anymore, or this token cannot see it.';
 }
