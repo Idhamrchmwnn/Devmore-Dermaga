@@ -634,6 +634,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This app is not on the server anymore, or this token cannot see it.'**
   String get appNotFound;
+
+  /// Title of the deployment history, and the row that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Deployment history'**
+  String get deploymentsTitle;
+
+  /// Shown when the app was never deployed.
+  ///
+  /// In en, this message translates to:
+  /// **'No deployments yet'**
+  String get deploymentsEmptyTitle;
+
+  /// Shown when the app was never deployed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deployments and restarts of this app will appear here.'**
+  String get deploymentsEmptyBody;
+
+  /// Title when the deployment history could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the deployment history'**
+  String get deploymentsErrorTitle;
+
+  /// Button at the end of the deployment history.
+  ///
+  /// In en, this message translates to:
+  /// **'Load older deployments'**
+  String get deploymentsLoadMore;
+
+  /// Status of a deployment.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued'**
+  String get deploymentQueued;
+
+  /// Status of a deployment.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get deploymentInProgress;
+
+  /// Status of a deployment.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get deploymentFinished;
+
+  /// Status of a deployment.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get deploymentFailed;
+
+  /// Status of a deployment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get deploymentCancelled;
+
+  /// Status of a deployment.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get deploymentSkipped;
+
+  /// Status of a deployment.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown status'**
+  String get deploymentUnknown;
+
+  /// Added to the status of a deployment that did not build the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart only'**
+  String get deploymentRestart;
+
+  /// Added to the status of a deployment that went back to an earlier version.
+  ///
+  /// In en, this message translates to:
+  /// **'Rollback'**
+  String get deploymentRollback;
+
+  /// Added to the status of a deployment of a pull request.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of PR #{id}'**
+  String deploymentPreview(String id);
+
+  /// Shown when the server sent no readable time.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown time'**
+  String get deploymentTimeUnknown;
 }
 
 class _AppLocalizationsDelegate

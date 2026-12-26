@@ -72,6 +72,8 @@ class Deployment {
     required this.status,
     required this.createdAt,
     required this.isRestart,
+    this.isRollback = false,
+    this.pullRequestId,
     this.commit,
     this.commitMessage,
   });
@@ -84,6 +86,14 @@ class Deployment {
 
   /// Whether this only restarted the app, without building it again.
   final bool isRestart;
+
+  /// Whether this went back to an earlier version.
+  final bool isRollback;
+
+  /// Set when this deployed a preview of a pull request, not the app itself.
+  final int? pullRequestId;
+
+  /// Null when the server does not know the exact commit.
   final String? commit;
   final String? commitMessage;
 }

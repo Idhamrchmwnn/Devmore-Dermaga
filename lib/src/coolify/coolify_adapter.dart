@@ -155,7 +155,17 @@ class CoolifyAdapter implements PlatformAdapter {
       },
       createdAt: _readTime(json['created_at']),
       isRestart: json['restart_only'] == true,
-      commit: _readText(json['commit']),
+      isRollback: json['rollback'] == true,
+      // Coolify uses 0 for a deployment of the app itself.
+      pullRequestId: switch (json['pull_request_id']) {
+        final int id when id > 0 => id,
+        _ => null,
+      },
+      // Coolify keeps "HEAD" until it has resolved the commit.
+      commit: switch (json['commit']) {
+        'HEAD' => null,
+        final commit => _readText(commit),
+      },
       commitMessage: _readText(json['commit_message']),
     ),
     _ => throw _unexpected,

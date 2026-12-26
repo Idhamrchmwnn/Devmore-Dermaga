@@ -10,7 +10,7 @@ Satu sesi mengerjakan satu tugas, dari atas ke bawah.
 - [x] 4. Adaptor Coolify dan tesnya
 - [x] 5. Daftar aplikasi dan status
 - [x] 6. Detail aplikasi, deploy, dan restart dengan konfirmasi serta biometrik
-- [ ] 7. Riwayat deployment
+- [x] 7. Riwayat deployment
 - [ ] 8. Log opsional, dengan penjelasan risikonya
 - [ ] 9. Cek latar dan notifikasi deployment gagal
 - [ ] 10. README, CONTRIBUTING, SECURITY, dan build APK
@@ -29,3 +29,4 @@ Hanya Idham yang mencentang kotak ini, setelah mencoba APK di HP.
 - 2026-12-24: Tugas 4 selesai. Adaptor belum dipakai layar mana pun; tugas 5 mulai dari `listApps`. Tes memakai respons tiruan yang mengikuti OpenAPI dan kode sumber Coolify v4.x, jadi server sungguhan dan versi Coolify lama belum teruji. Deploy bisa dijawab 200 walaupun ditolak (`PlatformFailure.rejected`). Setelah `timedOut` atau `unreachable`, jangan ulangi deploy atau restart otomatis, karena server mungkin sudah menerimanya.
 - 2026-12-24: Tugas 5 selesai. Ketuk server untuk melihat aplikasinya; status diperbarui saat layar dibuka, ditarik, atau saat kembali ke Dermaga, bukan terus-menerus. Baris aplikasi belum bisa diketuk; detailnya masuk tugas 6. Kalau token hilang dari Keystore, server harus dihapus lalu ditambah lagi karena belum ada layar ubah server. Server sungguhan dan tampilan di HP belum teruji. Proses `flutter test` bisa menggantung setelah ada tes widget yang gagal, jadi jalankan dengan batas waktu.
 - 2026-12-26: Tugas 6 selesai. Ketuk aplikasi untuk membuka detailnya. Deploy dan restart selalu lewat dialog, lalu biometrik atau kunci layar; HP tanpa kunci layar ditolak. Kalau server tidak menjawab dengan jelas, pengguna diminta memeriksa Coolify dulu dan permintaan tidak diulang otomatis. Prompt biometrik, tema AppCompat, dan server sungguhan belum teruji di HP. Tugas 7 bisa memakai `serverConnectorProvider` dan `listDeployments`. Di tes, indikator progres yang terus berputar membuat `pumpAndSettle` menggantung.
+- 2026-12-27: Tugas 7 selesai. Riwayat dibuka dari detail aplikasi, 20 deployment per halaman, dan diperbarui saat layar dibuka, ditarik, atau saat kembali ke Dermaga, bukan terus-menerus. Restart, rollback, dan pratinjau pull request diberi label. Server sungguhan dan tampilan di HP belum teruji. Tugas 9 perlu membedakan deployment pratinjau (`pullRequestId`) supaya kegagalannya tidak dikira kegagalan aplikasi utama. Di tes, panggil `pumpAndSettle` setelah `ensureVisible`, kalau tidak ketukannya bisa meleset.

@@ -257,6 +257,8 @@ void main() {
             'commit': 'abc123',
             'commit_message': 'fix: contoh',
             'restart_only': true,
+            'rollback': true,
+            'pull_request_id': 7,
           },
         ],
       });
@@ -268,6 +270,8 @@ void main() {
       expect(deployment.commit, 'abc123');
       expect(deployment.commitMessage, 'fix: contoh');
       expect(deployment.isRestart, isTrue);
+      expect(deployment.isRollback, isTrue);
+      expect(deployment.pullRequestId, 7);
     });
 
     test('accepts a deployment with only an id', () async {
@@ -282,6 +286,20 @@ void main() {
       expect(deployment.createdAt, isNull);
       expect(deployment.commit, isNull);
       expect(deployment.isRestart, isFalse);
+      expect(deployment.isRollback, isFalse);
+      expect(deployment.pullRequestId, isNull);
+    });
+
+    test('leaves out an unresolved commit and pull request 0', () async {
+      final (coolify, _) = respond({
+        'deployments': [
+          {'deployment_uuid': 'dep1', 'commit': 'HEAD', 'pull_request_id': 0},
+        ],
+      });
+      final deployment = (await coolify.listDeployments('app1')).single;
+
+      expect(deployment.commit, isNull);
+      expect(deployment.pullRequestId, isNull);
     });
 
     test('reads a time without a zone as UTC', () async {

@@ -339,4 +339,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appNotFound =>
       'This app is not on the server anymore, or this token cannot see it.';
+
+  @override
+  String get deploymentsTitle => 'Deployment history';
+
+  @override
+  String get deploymentsEmptyTitle => 'No deployments yet';
+
+  @override
+  String get deploymentsEmptyBody =>
+      'Deployments and restarts of this app will appear here.';
+
+  @override
+  String get deploymentsErrorTitle => 'Could not load the deployment history';
+
+  @override
+  String get deploymentsLoadMore => 'Load older deployments';
+
+  @override
+  String get deploymentQueued => 'Queued';
+
+  @override
+  String get deploymentInProgress => 'In progress';
+
+  @override
+  String get deploymentFinished => 'Finished';
+
+  @override
+  String get deploymentFailed => 'Failed';
+
+  @override
+  String get deploymentCancelled => 'Cancelled';
+
+  @override
+  String get deploymentSkipped => 'Skipped';
+
+  @override
+  String get deploymentUnknown => 'Unknown status';
+
+  @override
+  String get deploymentRestart => 'Restart only';
+
+  @override
+  String get deploymentRollback => 'Rollback';
+
+  @override
+  String deploymentPreview(String id) {
+    return 'Preview of PR #$id';
+  }
+
+  @override
+  String get deploymentTimeUnknown => 'Unknown time';
 }

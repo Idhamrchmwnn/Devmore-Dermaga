@@ -339,4 +339,55 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get appNotFound =>
       'Aplikasi ini sudah tidak ada di server, atau token ini tidak bisa melihatnya.';
+
+  @override
+  String get deploymentsTitle => 'Riwayat deployment';
+
+  @override
+  String get deploymentsEmptyTitle => 'Belum ada deployment';
+
+  @override
+  String get deploymentsEmptyBody =>
+      'Deployment dan mulai ulang aplikasi ini akan muncul di sini.';
+
+  @override
+  String get deploymentsErrorTitle => 'Riwayat deployment gagal dimuat';
+
+  @override
+  String get deploymentsLoadMore => 'Muat deployment yang lebih lama';
+
+  @override
+  String get deploymentQueued => 'Dalam antrean';
+
+  @override
+  String get deploymentInProgress => 'Sedang berjalan';
+
+  @override
+  String get deploymentFinished => 'Selesai';
+
+  @override
+  String get deploymentFailed => 'Gagal';
+
+  @override
+  String get deploymentCancelled => 'Dibatalkan';
+
+  @override
+  String get deploymentSkipped => 'Dilewati';
+
+  @override
+  String get deploymentUnknown => 'Status tidak diketahui';
+
+  @override
+  String get deploymentRestart => 'Hanya mulai ulang';
+
+  @override
+  String get deploymentRollback => 'Kembali ke versi lama';
+
+  @override
+  String deploymentPreview(String id) {
+    return 'Pratinjau PR #$id';
+  }
+
+  @override
+  String get deploymentTimeUnknown => 'Waktu tidak diketahui';
 }

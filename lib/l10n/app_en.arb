@@ -461,5 +461,75 @@
   "appNotFound": "This app is not on the server anymore, or this token cannot see it.",
   "@appNotFound": {
     "description": "Failure when the server does not know the app."
+  },
+  "deploymentsTitle": "Deployment history",
+  "@deploymentsTitle": {
+    "description": "Title of the deployment history, and the row that opens it."
+  },
+  "deploymentsEmptyTitle": "No deployments yet",
+  "@deploymentsEmptyTitle": {
+    "description": "Shown when the app was never deployed."
+  },
+  "deploymentsEmptyBody": "Deployments and restarts of this app will appear here.",
+  "@deploymentsEmptyBody": {
+    "description": "Shown when the app was never deployed."
+  },
+  "deploymentsErrorTitle": "Could not load the deployment history",
+  "@deploymentsErrorTitle": {
+    "description": "Title when the deployment history could not be loaded."
+  },
+  "deploymentsLoadMore": "Load older deployments",
+  "@deploymentsLoadMore": {
+    "description": "Button at the end of the deployment history."
+  },
+  "deploymentQueued": "Queued",
+  "@deploymentQueued": {
+    "description": "Status of a deployment."
+  },
+  "deploymentInProgress": "In progress",
+  "@deploymentInProgress": {
+    "description": "Status of a deployment."
+  },
+  "deploymentFinished": "Finished",
+  "@deploymentFinished": {
+    "description": "Status of a deployment."
+  },
+  "deploymentFailed": "Failed",
+  "@deploymentFailed": {
+    "description": "Status of a deployment."
+  },
+  "deploymentCancelled": "Cancelled",
+  "@deploymentCancelled": {
+    "description": "Status of a deployment."
+  },
+  "deploymentSkipped": "Skipped",
+  "@deploymentSkipped": {
+    "description": "Status of a deployment."
+  },
+  "deploymentUnknown": "Unknown status",
+  "@deploymentUnknown": {
+    "description": "Status of a deployment."
+  },
+  "deploymentRestart": "Restart only",
+  "@deploymentRestart": {
+    "description": "Added to the status of a deployment that did not build the app."
+  },
+  "deploymentRollback": "Rollback",
+  "@deploymentRollback": {
+    "description": "Added to the status of a deployment that went back to an earlier version."
+  },
+  "deploymentPreview": "Preview of PR #{id}",
+  "@deploymentPreview": {
+    "description": "Added to the status of a deployment of a pull request.",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "7"
+      }
+    }
+  },
+  "deploymentTimeUnknown": "Unknown time",
+  "@deploymentTimeUnknown": {
+    "description": "Shown when the server sent no readable time."
   }
 }

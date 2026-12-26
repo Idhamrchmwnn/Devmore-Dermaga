@@ -89,5 +89,21 @@
   "actionRejected": "Server menolak: {message}",
   "actionUncertain": "{reason} Permintaannya mungkin tetap sampai ke server, jadi periksa di Coolify sebelum mencoba lagi.",
   "actionResultFor": "{app}: {message}",
-  "appNotFound": "Aplikasi ini sudah tidak ada di server, atau token ini tidak bisa melihatnya."
+  "appNotFound": "Aplikasi ini sudah tidak ada di server, atau token ini tidak bisa melihatnya.",
+  "deploymentsTitle": "Riwayat deployment",
+  "deploymentsEmptyTitle": "Belum ada deployment",
+  "deploymentsEmptyBody": "Deployment dan mulai ulang aplikasi ini akan muncul di sini.",
+  "deploymentsErrorTitle": "Riwayat deployment gagal dimuat",
+  "deploymentsLoadMore": "Muat deployment yang lebih lama",
+  "deploymentQueued": "Dalam antrean",
+  "deploymentInProgress": "Sedang berjalan",
+  "deploymentFinished": "Selesai",
+  "deploymentFailed": "Gagal",
+  "deploymentCancelled": "Dibatalkan",
+  "deploymentSkipped": "Dilewati",
+  "deploymentUnknown": "Status tidak diketahui",
+  "deploymentRestart": "Hanya mulai ulang",
+  "deploymentRollback": "Kembali ke versi lama",
+  "deploymentPreview": "Pratinjau PR #{id}",
+  "deploymentTimeUnknown": "Waktu tidak diketahui"
 }

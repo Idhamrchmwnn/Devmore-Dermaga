@@ -51,6 +51,29 @@ class FakePlatformAdapter implements PlatformAdapter {
     return 'dep1';
   }
 
+  /// Every deployment on the server, newest first.
+  List<Deployment> deployments = [];
+  Object? deploymentsError;
+
+  /// When set, [listDeployments] stays in progress until this completes.
+  Completer<void>? deploymentsGate;
+
+  /// The `skip` of every call.
+  final List<int> deploymentSkips = [];
+
+  @override
+  Future<List<Deployment>> listDeployments(
+    String appId, {
+    int skip = 0,
+    int take = 20,
+  }) async {
+    deploymentSkips.add(skip);
+    final page = deployments.skip(skip).take(take).toList();
+    await deploymentsGate?.future;
+    if (deploymentsError case final error?) throw error;
+    return page;
+  }
+
   @override
   dynamic noSuchMethod(Invocation invocation) =>
       throw UnimplementedError('${invocation.memberName}');

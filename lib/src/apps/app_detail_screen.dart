@@ -9,6 +9,7 @@ import '../ui/notice.dart';
 import 'app_providers.dart';
 import 'app_status_icon.dart';
 import 'app_text.dart';
+import 'deployment_history_screen.dart';
 
 enum _AppAction { deploy, restart }
 
@@ -58,6 +59,17 @@ class _AppDetailScreenState extends ConsumerState<AppDetailScreen> {
     } catch (_) {
       // The screen shows the failure from the provider.
     }
+  }
+
+  Future<void> _openHistory() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            DeploymentHistoryScreen(server: widget.server, app: widget.app),
+      ),
+    );
+    // A deployment may have finished meanwhile.
+    if (mounted) await _refresh();
   }
 
   Future<void> _start(_AppAction action) async {
@@ -245,6 +257,14 @@ class _AppDetailScreenState extends ConsumerState<AppDetailScreen> {
                         : () => _start(_AppAction.restart),
                     icon: const Icon(Icons.restart_alt),
                     label: Text(l10n.restartAction),
+                  ),
+                  const SizedBox(height: 16),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.history),
+                    title: Text(l10n.deploymentsTitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: _openHistory,
                   ),
                 ],
               ),
