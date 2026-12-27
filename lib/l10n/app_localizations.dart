@@ -260,7 +260,7 @@ abstract class AppLocalizations {
   /// Token instructions, step 3. Keep permission names in English.
   ///
   /// In en, this message translates to:
-  /// **'Choose only the read and deploy permissions. Dermaga does not need write, delete, or root.'**
+  /// **'Choose only the read and deploy permissions. Dermaga does not need write, delete, or root. The read:sensitive permission is only for logs and also opens other secrets, so add it later if you need it.'**
   String get tokenGuidePermissions;
 
   /// Token instructions, step 4.
@@ -730,6 +730,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown time'**
   String get deploymentTimeUnknown;
+
+  /// Title of the log screen and the row that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Logs'**
+  String get logsTitle;
+
+  /// Heading of the explanation before any log is loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Read logs in Dermaga?'**
+  String get logsRiskTitle;
+
+  /// Explains the risk of the log permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Logs are optional and need a token with the read:sensitive permission. That permission opens more than logs: anyone who gets the token can also read passwords, private keys, and environment values through the Coolify API. Logs can contain secrets or data about your users too. Dermaga only loads them while this screen is open and does not save them on this phone.'**
+  String get logsRiskBody;
+
+  /// How to give the token the log permission.
+  ///
+  /// In en, this message translates to:
+  /// **'To allow it, open Keys & Tokens > API Tokens in Coolify, edit the token, and add read:sensitive. If your version cannot edit tokens, create a new one, then remove this server from Dermaga and add it again. Everything else in Dermaga works without this permission.'**
+  String get logsPermissionGuide;
+
+  /// Warning before loading logs over HTTP.
+  ///
+  /// In en, this message translates to:
+  /// **'This server uses HTTP, so others on the network can read the logs and your token.'**
+  String get logsHttpWarning;
+
+  /// Button that accepts the risk and loads the logs.
+  ///
+  /// In en, this message translates to:
+  /// **'Show logs'**
+  String get logsShowAction;
+
+  /// Failure when the token may not read logs. The guide is logsPermissionGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'This token does not have the read:sensitive permission. {guide}'**
+  String logsMissingPermission(String guide);
+
+  /// Failure when the app has no container.
+  ///
+  /// In en, this message translates to:
+  /// **'This app is not running, so the server has no logs to show.'**
+  String get logsNotRunning;
+
+  /// Heading when loading logs failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the logs'**
+  String get logsErrorTitle;
+
+  /// Heading when the app printed nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No logs yet'**
+  String get logsEmptyTitle;
+
+  /// Explanation below the empty log heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Text that this app prints will appear here.'**
+  String get logsEmptyBody;
+
+  /// Says how much of the log is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {count} of the latest lines, newest at the bottom'**
+  String logsLineLimit(int count);
+
+  /// Shown below older logs when updating them failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The logs above may be out of date. {reason}'**
+  String logsOutdated(String reason);
 }
 
 class _AppLocalizationsDelegate

@@ -74,7 +74,20 @@ class FakePlatformAdapter implements PlatformAdapter {
     return page;
   }
 
+  String logs = '';
+  Object? logsError;
+
+  /// When set, [getLogs] stays in progress until this completes.
+  Completer<void>? logsGate;
+
+  /// The app and number of lines of every call.
+  final List<(String, int)> logCalls = [];
+
   @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      throw UnimplementedError('${invocation.memberName}');
+  Future<String> getLogs(String appId, {int lines = 100}) async {
+    logCalls.add((appId, lines));
+    await logsGate?.future;
+    if (logsError case final error?) throw error;
+    return logs;
+  }
 }

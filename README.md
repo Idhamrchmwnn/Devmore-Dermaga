@@ -4,13 +4,13 @@ Panel Android untuk server PaaS yang kamu host sendiri. Dukungan pertama adalah
 Coolify, lalu Dokploy dan CapRover.
 
 **Status: tahap awal.** Kamu sudah bisa menambah server Coolify, melihat status
-aplikasinya dan riwayat deployment-nya, serta melakukan deploy dan restart.
+aplikasinya, riwayat deployment, dan log-nya, serta melakukan deploy dan restart.
 Notifikasi belum ada, dan aplikasi ini belum diuji dengan server sungguhan.
 Urutan pengerjaannya ada di [ROADMAP.md](ROADMAP.md).
 
 *An Android panel for self-hosted PaaS servers, starting with Coolify. Early
-stage: you can add a Coolify server, see the status and deployment history of its
-apps, and deploy or restart them. Notifications are not available yet, and the
+stage: you can add a Coolify server, see the status, deployment history, and logs
+of its apps, and deploy or restart them. Notifications are not available yet, and the
 app has not been tested with a real server.*
 
 ## Rencana versi pertama
@@ -18,6 +18,16 @@ app has not been tested with a real server.*
 - Melihat daftar aplikasi dan statusnya
 - Deploy dan restart, selalu dengan konfirmasi dan kunci layar atau biometrik
 - Riwayat deployment dan notifikasi saat gagal
+- Log, opsional
+
+## Izin token
+
+Token cukup punya izin `read` dan `deploy`. Log butuh izin tambahan
+`read:sensitive`, yang juga membuka kata sandi, kunci privat, dan nilai
+environment lewat API Coolify. Tambahkan hanya kalau kamu memang perlu membaca
+log dari HP. Fitur lain tetap jalan tanpa izin itu.
+
+## Data
 
 Data disimpan di HP. Tidak ada akun, server perantara, atau analitik. Token
 dienkripsi dengan kunci dari Android Keystore dan disimpan terpisah dari daftar

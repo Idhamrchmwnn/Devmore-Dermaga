@@ -108,7 +108,7 @@
   "@tokenGuideCreate": {
     "description": "Token instructions, step 2. Keep Coolify menu names in English."
   },
-  "tokenGuidePermissions": "Choose only the read and deploy permissions. Dermaga does not need write, delete, or root.",
+  "tokenGuidePermissions": "Choose only the read and deploy permissions. Dermaga does not need write, delete, or root. The read:sensitive permission is only for logs and also opens other secrets, so add it later if you need it.",
   "@tokenGuidePermissions": {
     "description": "Token instructions, step 3. Keep permission names in English."
   },
@@ -531,5 +531,73 @@
   "deploymentTimeUnknown": "Unknown time",
   "@deploymentTimeUnknown": {
     "description": "Shown when the server sent no readable time."
+  },
+  "logsTitle": "Logs",
+  "@logsTitle": {
+    "description": "Title of the log screen and the row that opens it."
+  },
+  "logsRiskTitle": "Read logs in Dermaga?",
+  "@logsRiskTitle": {
+    "description": "Heading of the explanation before any log is loaded."
+  },
+  "logsRiskBody": "Logs are optional and need a token with the read:sensitive permission. That permission opens more than logs: anyone who gets the token can also read passwords, private keys, and environment values through the Coolify API. Logs can contain secrets or data about your users too. Dermaga only loads them while this screen is open and does not save them on this phone.",
+  "@logsRiskBody": {
+    "description": "Explains the risk of the log permission."
+  },
+  "logsPermissionGuide": "To allow it, open Keys & Tokens > API Tokens in Coolify, edit the token, and add read:sensitive. If your version cannot edit tokens, create a new one, then remove this server from Dermaga and add it again. Everything else in Dermaga works without this permission.",
+  "@logsPermissionGuide": {
+    "description": "How to give the token the log permission."
+  },
+  "logsHttpWarning": "This server uses HTTP, so others on the network can read the logs and your token.",
+  "@logsHttpWarning": {
+    "description": "Warning before loading logs over HTTP."
+  },
+  "logsShowAction": "Show logs",
+  "@logsShowAction": {
+    "description": "Button that accepts the risk and loads the logs."
+  },
+  "logsMissingPermission": "This token does not have the read:sensitive permission. {guide}",
+  "@logsMissingPermission": {
+    "description": "Failure when the token may not read logs. The guide is logsPermissionGuide.",
+    "placeholders": {
+      "guide": {
+        "type": "String"
+      }
+    }
+  },
+  "logsNotRunning": "This app is not running, so the server has no logs to show.",
+  "@logsNotRunning": {
+    "description": "Failure when the app has no container."
+  },
+  "logsErrorTitle": "Could not load the logs",
+  "@logsErrorTitle": {
+    "description": "Heading when loading logs failed."
+  },
+  "logsEmptyTitle": "No logs yet",
+  "@logsEmptyTitle": {
+    "description": "Heading when the app printed nothing."
+  },
+  "logsEmptyBody": "Text that this app prints will appear here.",
+  "@logsEmptyBody": {
+    "description": "Explanation below the empty log heading."
+  },
+  "logsLineLimit": "Up to {count} of the latest lines, newest at the bottom",
+  "@logsLineLimit": {
+    "description": "Says how much of the log is shown.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "200"
+      }
+    }
+  },
+  "logsOutdated": "The logs above may be out of date. {reason}",
+  "@logsOutdated": {
+    "description": "Shown below older logs when updating them failed.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
   }
 }

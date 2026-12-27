@@ -98,7 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tokenGuidePermissions =>
-      'Choose only the read and deploy permissions. Dermaga does not need write, delete, or root.';
+      'Choose only the read and deploy permissions. Dermaga does not need write, delete, or root. The read:sensitive permission is only for logs and also opens other secrets, so add it later if you need it.';
 
   @override
   String get tokenGuideCopy =>
@@ -390,4 +390,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deploymentTimeUnknown => 'Unknown time';
+
+  @override
+  String get logsTitle => 'Logs';
+
+  @override
+  String get logsRiskTitle => 'Read logs in Dermaga?';
+
+  @override
+  String get logsRiskBody =>
+      'Logs are optional and need a token with the read:sensitive permission. That permission opens more than logs: anyone who gets the token can also read passwords, private keys, and environment values through the Coolify API. Logs can contain secrets or data about your users too. Dermaga only loads them while this screen is open and does not save them on this phone.';
+
+  @override
+  String get logsPermissionGuide =>
+      'To allow it, open Keys & Tokens > API Tokens in Coolify, edit the token, and add read:sensitive. If your version cannot edit tokens, create a new one, then remove this server from Dermaga and add it again. Everything else in Dermaga works without this permission.';
+
+  @override
+  String get logsHttpWarning =>
+      'This server uses HTTP, so others on the network can read the logs and your token.';
+
+  @override
+  String get logsShowAction => 'Show logs';
+
+  @override
+  String logsMissingPermission(String guide) {
+    return 'This token does not have the read:sensitive permission. $guide';
+  }
+
+  @override
+  String get logsNotRunning =>
+      'This app is not running, so the server has no logs to show.';
+
+  @override
+  String get logsErrorTitle => 'Could not load the logs';
+
+  @override
+  String get logsEmptyTitle => 'No logs yet';
+
+  @override
+  String get logsEmptyBody => 'Text that this app prints will appear here.';
+
+  @override
+  String logsLineLimit(int count) {
+    return 'Up to $count of the latest lines, newest at the bottom';
+  }
+
+  @override
+  String logsOutdated(String reason) {
+    return 'The logs above may be out of date. $reason';
+  }
 }

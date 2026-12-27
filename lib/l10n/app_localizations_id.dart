@@ -99,7 +99,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tokenGuidePermissions =>
-      'Pilih izin read dan deploy saja. Dermaga tidak butuh write, delete, atau root.';
+      'Pilih izin read dan deploy saja. Dermaga tidak butuh write, delete, atau root. Izin read:sensitive hanya untuk log dan juga membuka rahasia lain, jadi tambahkan nanti kalau memang perlu.';
 
   @override
   String get tokenGuideCopy =>
@@ -390,4 +390,54 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deploymentTimeUnknown => 'Waktu tidak diketahui';
+
+  @override
+  String get logsTitle => 'Log';
+
+  @override
+  String get logsRiskTitle => 'Baca log di Dermaga?';
+
+  @override
+  String get logsRiskBody =>
+      'Log bersifat opsional dan butuh token dengan izin read:sensitive. Izin itu tidak hanya membuka log: siapa pun yang mendapatkan tokennya juga bisa membaca kata sandi, kunci privat, dan nilai environment lewat API Coolify. Log juga bisa berisi rahasia atau data pengguna aplikasi kamu. Dermaga hanya memuatnya selama layar ini terbuka dan tidak menyimpannya di HP ini.';
+
+  @override
+  String get logsPermissionGuide =>
+      'Untuk mengizinkannya, buka Keys & Tokens > API Tokens di Coolify, edit tokennya, lalu tambahkan read:sensitive. Kalau versi Coolify kamu tidak bisa mengedit token, buat token baru, lalu hapus server ini dari Dermaga dan tambahkan lagi. Fitur Dermaga yang lain tetap jalan tanpa izin ini.';
+
+  @override
+  String get logsHttpWarning =>
+      'Server ini memakai HTTP, jadi orang lain di jaringan bisa membaca log dan token kamu.';
+
+  @override
+  String get logsShowAction => 'Tampilkan log';
+
+  @override
+  String logsMissingPermission(String guide) {
+    return 'Token ini tidak punya izin read:sensitive. $guide';
+  }
+
+  @override
+  String get logsNotRunning =>
+      'Aplikasi ini tidak berjalan, jadi server tidak punya log untuk ditampilkan.';
+
+  @override
+  String get logsErrorTitle => 'Log gagal dimuat';
+
+  @override
+  String get logsEmptyTitle => 'Belum ada log';
+
+  @override
+  String get logsEmptyBody =>
+      'Teks yang dicetak aplikasi ini akan muncul di sini.';
+
+  @override
+  String logsLineLimit(int count) {
+    return 'Maksimal $count baris terakhir, yang terbaru di bawah';
+  }
+
+  @override
+  String logsOutdated(String reason) {
+    return 'Log di atas mungkin sudah lama. $reason';
+  }
 }

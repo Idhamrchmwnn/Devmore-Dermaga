@@ -59,6 +59,16 @@ String appStatusFailureText(AppLocalizations l10n, Object error) =>
       _ => appListFailureText(l10n, error),
     };
 
+/// Explains why the logs of one app could not be loaded.
+String appLogsFailureText(AppLocalizations l10n, Object error) =>
+    switch (error) {
+      PlatformException(failure: PlatformFailure.missingPermission) =>
+        l10n.logsMissingPermission(l10n.logsPermissionGuide),
+      PlatformException(failure: PlatformFailure.appNotRunning) =>
+        l10n.logsNotRunning,
+      _ => appStatusFailureText(l10n, error),
+    };
+
 /// Explains why a deploy or restart failed, and warns when it may have started
 /// anyway.
 String appActionFailureText(AppLocalizations l10n, Object error) {

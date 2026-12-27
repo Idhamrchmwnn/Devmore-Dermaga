@@ -57,6 +57,23 @@ void main() {
   for (final locale in AppLocalizations.supportedLocales) {
     final l10n = lookupAppLocalizations(locale);
 
+    test('explains failures that only logs have in $locale', () {
+      String text(PlatformFailure failure) =>
+          appLogsFailureText(l10n, PlatformException(failure));
+
+      expect(
+        text(PlatformFailure.missingPermission),
+        allOf(contains('read:sensitive'), contains(l10n.logsPermissionGuide)),
+      );
+      expect(text(PlatformFailure.appNotRunning), l10n.logsNotRunning);
+      expect(text(PlatformFailure.notFound), l10n.appNotFound);
+      expect(text(PlatformFailure.timedOut), l10n.connectionTimedOut);
+      expect(
+        appLogsFailureText(l10n, StateError('keystore')),
+        l10n.tokenUnavailable,
+      );
+    });
+
     test('warns that a request may have arrived in $locale', () {
       // Every other failure means that the server did not start anything.
       const uncertain = {

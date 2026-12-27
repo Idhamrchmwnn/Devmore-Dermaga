@@ -6,6 +6,7 @@ import '../auth/device_auth.dart';
 import '../platform/platform_adapter.dart';
 import '../servers/server.dart';
 import '../ui/notice.dart';
+import 'app_logs_screen.dart';
 import 'app_providers.dart';
 import 'app_status_icon.dart';
 import 'app_text.dart';
@@ -61,13 +62,9 @@ class _AppDetailScreenState extends ConsumerState<AppDetailScreen> {
     }
   }
 
-  Future<void> _openHistory() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) =>
-            DeploymentHistoryScreen(server: widget.server, app: widget.app),
-      ),
-    );
+  Future<void> _open(Widget screen) async {
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => screen));
     // A deployment may have finished meanwhile.
     if (mounted) await _refresh();
   }
@@ -264,7 +261,21 @@ class _AppDetailScreenState extends ConsumerState<AppDetailScreen> {
                     leading: const Icon(Icons.history),
                     title: Text(l10n.deploymentsTitle),
                     trailing: const Icon(Icons.chevron_right),
-                    onTap: _openHistory,
+                    onTap: () => _open(
+                      DeploymentHistoryScreen(
+                        server: widget.server,
+                        app: widget.app,
+                      ),
+                    ),
+                  ),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.article_outlined),
+                    title: Text(l10n.logsTitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => _open(
+                      AppLogsScreen(server: widget.server, app: widget.app),
+                    ),
                   ),
                 ],
               ),
