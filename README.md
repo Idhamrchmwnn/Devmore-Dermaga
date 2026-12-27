@@ -3,30 +3,55 @@
 Panel Android untuk server PaaS yang kamu host sendiri. Dukungan pertama adalah
 Coolify, lalu Dokploy dan CapRover.
 
-**Status: tahap awal.** Kamu sudah bisa menambah server Coolify, melihat status
-aplikasinya, riwayat deployment, dan log-nya, melakukan deploy dan restart, serta
-menerima notifikasi saat deployment gagal. Aplikasi ini belum diuji dengan server
-sungguhan.
-Urutan pengerjaannya ada di [ROADMAP.md](ROADMAP.md).
+**Status: versi percobaan.** Semua fitur versi pertama sudah ada, tetapi belum
+diuji di HP atau dengan server sungguhan.
 
-*An Android panel for self-hosted PaaS servers, starting with Coolify. Early
-stage: you can add a Coolify server, see the status, deployment history, and logs
-of its apps, deploy or restart them, and get a notification when a deployment
-fails. The app has not been tested with a real server.*
+*An Android panel for self-hosted PaaS servers, starting with Coolify. See the
+status, deployment history, and logs of your apps, deploy or restart them, and
+get a notification when a deployment fails. This is a trial version: it has not
+been tested on a phone or with a real server yet. The app is in Indonesian and
+English. Issues and pull requests in English are welcome.*
 
-## Rencana versi pertama
+## Fitur
 
-- Melihat daftar aplikasi dan statusnya
-- Deploy dan restart, selalu dengan konfirmasi dan kunci layar atau biometrik
+- Daftar aplikasi dan statusnya, dari beberapa server
+- Deploy dan restart, selalu dengan konfirmasi dan biometrik atau kunci layar
 - Riwayat deployment dan notifikasi saat gagal
 - Log, opsional
 
-## Izin token
+Dermaga tidak punya fitur untuk menghapus apa pun di server kamu. Rencana
+berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
-Token cukup punya izin `read` dan `deploy`. Log butuh izin tambahan
-`read:sensitive`, yang juga membuka kata sandi, kunci privat, dan nilai
-environment lewat API Coolify. Tambahkan hanya kalau kamu memang perlu membaca
-log dari HP. Fitur lain tetap jalan tanpa izin itu.
+## Mencoba APK
+
+Butuh Android 7.0 atau yang lebih baru dan akun GitHub.
+
+1. Buka [build terbaru di branch main](https://github.com/Idhamrchmwnn/Devmore-Dermaga/actions/workflows/ci.yml?query=branch%3Amain)
+   lalu pilih yang bertanda centang hijau.
+2. Di bagian **Artifacts**, unduh berkas `dermaga-<commit>.apk`. Berkas ini
+   tersedia selama 30 hari dan hanya bisa diunduh setelah masuk ke GitHub.
+3. Buka berkasnya di HP dan izinkan pemasangan dari sumber itu kalau diminta.
+
+Tiap APK percobaan ditandatangani dengan kunci yang berbeda, jadi Android menolak
+memasangnya di atas versi lama. Hapus Dermaga dulu, pasang APK baru, lalu isi
+ulang server dan token kamu.
+
+## Menghubungkan Coolify
+
+1. Di Coolify, buka **Settings > Advanced** lalu ubah **API access** menjadi
+   Enabled. Kalau **Allowed IPs** terisi, alamat yang dipakai HP kamu harus
+   termasuk di dalamnya. Lewati langkah ini di Coolify Cloud.
+2. Buka **Keys & Tokens > API Tokens** lalu buat token dengan izin `read` dan
+   `deploy`.
+3. Di Dermaga, tambahkan server dengan alamat dan token itu. Alamat LAN dan VPN
+   juga bisa dipakai. Pakai HTTPS kalau bisa, karena HTTP mengirim token tanpa
+   enkripsi.
+
+Nama menu bisa berbeda di tiap versi Coolify.
+
+Log butuh izin tambahan `read:sensitive`, yang juga membuka kata sandi, kunci
+privat, dan nilai environment lewat API Coolify. Tambahkan hanya kalau kamu
+memang perlu membaca log dari HP. Fitur lain tetap jalan tanpa izin itu.
 
 ## Notifikasi deployment gagal
 
@@ -45,29 +70,11 @@ Data disimpan di HP. Tidak ada akun, server perantara, atau analitik. Token
 dienkripsi dengan kunci dari Android Keystore dan disimpan terpisah dari daftar
 server. Keduanya tidak ikut cadangan Android, jadi isi ulang setelah ganti HP.
 
-## Pengembangan
+## Ikut mengembangkan
 
-Butuh Flutter stable 3.50.4 atau yang lebih baru.
-
-```sh
-flutter pub get
-dart format --output=none --set-exit-if-changed .
-flutter analyze
-flutter test
-```
-
-Teks antarmuka ada di `lib/l10n/*.arb`. Berkas `app_localizations*.dart` dibuat
-otomatis dari sana, jadi jangan diedit langsung.
-
-Setelah mengubah tabel di `lib/src/storage/app_database.dart`, naikkan
-`schemaVersion`, lalu jalankan:
-
-```sh
-dart run build_runner build
-dart run drift_dev make-migrations
-```
-
-Commit hasilnya, termasuk `app_database.g.dart` dan isi `drift_schemas/`.
+Cara menyiapkan proyek dan menambah dukungan platform ada di
+[CONTRIBUTING.md](CONTRIBUTING.md). Untuk celah keamanan, baca
+[SECURITY.md](SECURITY.md) dan jangan menulis detailnya di issue publik.
 
 ## Lisensi
 
