@@ -808,6 +808,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The logs above may be out of date. {reason}'**
   String logsOutdated(String reason);
+
+  /// Title of the alerts screen, and the button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed deployment alerts'**
+  String get alertsTitle;
+
+  /// Switch that turns the alerts on.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me when a deployment fails'**
+  String get alertsSwitch;
+
+  /// Explains the limits of the alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Dermaga checks your servers from this phone about every 15 minutes while it is online. Android may delay a check to save battery. Servers on a LAN or VPN can only be checked while this phone is on that network. Failures from before you turn this on are not reported.'**
+  String get alertsExplanation;
+
+  /// Warning on the alerts screen when servers use HTTP.
+  ///
+  /// In en, this message translates to:
+  /// **'These servers use HTTP: {servers}. While alerts are on, this phone regularly sends their tokens without encryption, on any network it is connected to, including public Wi-Fi. Use HTTPS or a VPN with an encrypted connection.'**
+  String alertsHttpWarning(String servers);
+
+  /// Shown when notifications are not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Android blocks notifications from Dermaga, so nothing is checked. Allow them to get alerts.'**
+  String get alertsBlocked;
+
+  /// Button that opens the Android settings of this app.
+  ///
+  /// In en, this message translates to:
+  /// **'Open notification settings'**
+  String get alertsOpenSettings;
+
+  /// Error after using the switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the alerts. Try again.'**
+  String get alertsChangeFailed;
+
+  /// Heading when the alerts screen cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the alerts'**
+  String get alertsErrorTitle;
+
+  /// Explanation below the alerts error heading.
+  ///
+  /// In en, this message translates to:
+  /// **'The settings on this phone could not be read.'**
+  String get alertsErrorBody;
+
+  /// Below a server whose apps were never all checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not fully checked yet'**
+  String get alertsNeverChecked;
+
+  /// Below a server. The time is already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Last full check: {time}'**
+  String alertsLastChecked(String time);
+
+  /// Below a server whose latest check failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The latest check failed. Open this server from the home screen to see why.'**
+  String get alertsCheckFailed;
+
+  /// Name of the notification category in the Android settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed deployments'**
+  String get alertChannelName;
+
+  /// Notification title.
+  ///
+  /// In en, this message translates to:
+  /// **'{app}: deployment failed'**
+  String alertDeploymentFailed(String app);
+
+  /// Notification title for a preview of a pull request.
+  ///
+  /// In en, this message translates to:
+  /// **'{app}: preview of PR #{id} failed'**
+  String alertPreviewFailed(String app, String id);
+
+  /// Notification title for a restart.
+  ///
+  /// In en, this message translates to:
+  /// **'{app}: restart failed'**
+  String alertRestartFailed(String app);
+
+  /// Notification text.
+  ///
+  /// In en, this message translates to:
+  /// **'On {server}. Open Dermaga to see the deployment history.'**
+  String alertBody(String server);
 }
 
 class _AppLocalizationsDelegate

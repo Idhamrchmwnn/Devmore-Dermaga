@@ -55,6 +55,10 @@ class FakePlatformAdapter implements PlatformAdapter {
   List<Deployment> deployments = [];
   Object? deploymentsError;
 
+  /// Used instead of [deployments] and [deploymentsError] for these apps.
+  final Map<String, List<Deployment>> deploymentsByApp = {};
+  final Map<String, Object> deploymentsErrorByApp = {};
+
   /// When set, [listDeployments] stays in progress until this completes.
   Completer<void>? deploymentsGate;
 
@@ -68,9 +72,12 @@ class FakePlatformAdapter implements PlatformAdapter {
     int take = 20,
   }) async {
     deploymentSkips.add(skip);
-    final page = deployments.skip(skip).take(take).toList();
+    final all = deploymentsByApp[appId] ?? deployments;
+    final page = all.skip(skip).take(take).toList();
     await deploymentsGate?.future;
-    if (deploymentsError case final error?) throw error;
+    if (deploymentsErrorByApp[appId] ?? deploymentsError case final error?) {
+      throw error;
+    }
     return page;
   }
 

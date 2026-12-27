@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../alerts/alerts_screen.dart';
 import '../apps/app_list_screen.dart';
 import '../servers/add_server_screen.dart';
 import '../servers/server.dart';
@@ -16,7 +17,18 @@ class HomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
+      appBar: AppBar(
+        title: Text(l10n.appTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.alertsTitle,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const AlertsScreen()),
+            ),
+            icon: const Icon(Icons.notifications_outlined),
+          ),
+        ],
+      ),
       body: switch (ref.watch(serversProvider)) {
         AsyncValue(value: final servers?) when servers.isNotEmpty =>
           _ServerList(servers: servers),

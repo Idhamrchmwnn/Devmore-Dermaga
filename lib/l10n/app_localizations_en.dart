@@ -439,4 +439,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String logsOutdated(String reason) {
     return 'The logs above may be out of date. $reason';
   }
+
+  @override
+  String get alertsTitle => 'Failed deployment alerts';
+
+  @override
+  String get alertsSwitch => 'Notify me when a deployment fails';
+
+  @override
+  String get alertsExplanation =>
+      'Dermaga checks your servers from this phone about every 15 minutes while it is online. Android may delay a check to save battery. Servers on a LAN or VPN can only be checked while this phone is on that network. Failures from before you turn this on are not reported.';
+
+  @override
+  String alertsHttpWarning(String servers) {
+    return 'These servers use HTTP: $servers. While alerts are on, this phone regularly sends their tokens without encryption, on any network it is connected to, including public Wi-Fi. Use HTTPS or a VPN with an encrypted connection.';
+  }
+
+  @override
+  String get alertsBlocked =>
+      'Android blocks notifications from Dermaga, so nothing is checked. Allow them to get alerts.';
+
+  @override
+  String get alertsOpenSettings => 'Open notification settings';
+
+  @override
+  String get alertsChangeFailed => 'Could not change the alerts. Try again.';
+
+  @override
+  String get alertsErrorTitle => 'Could not load the alerts';
+
+  @override
+  String get alertsErrorBody => 'The settings on this phone could not be read.';
+
+  @override
+  String get alertsNeverChecked => 'Not fully checked yet';
+
+  @override
+  String alertsLastChecked(String time) {
+    return 'Last full check: $time';
+  }
+
+  @override
+  String get alertsCheckFailed =>
+      'The latest check failed. Open this server from the home screen to see why.';
+
+  @override
+  String get alertChannelName => 'Failed deployments';
+
+  @override
+  String alertDeploymentFailed(String app) {
+    return '$app: deployment failed';
+  }
+
+  @override
+  String alertPreviewFailed(String app, String id) {
+    return '$app: preview of PR #$id failed';
+  }
+
+  @override
+  String alertRestartFailed(String app) {
+    return '$app: restart failed';
+  }
+
+  @override
+  String alertBody(String server) {
+    return 'On $server. Open Dermaga to see the deployment history.';
+  }
 }

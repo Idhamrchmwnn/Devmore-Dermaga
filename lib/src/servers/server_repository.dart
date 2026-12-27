@@ -65,9 +65,17 @@ class ServerRepository {
   Future<void> remove(String serverId) async {
     // Token first: if this fails, the server stays listed and can be retried.
     await _vault.delete(serverId);
-    await (_database.delete(
-      _database.servers,
-    )..where((row) => row.id.equals(serverId))).go();
+    await _database.transaction(() async {
+      await (_database.delete(
+        _database.servers,
+      )..where((row) => row.id.equals(serverId))).go();
+      await (_database.delete(
+        _database.serverChecks,
+      )..where((row) => row.serverId.equals(serverId))).go();
+      await (_database.delete(
+        _database.appChecks,
+      )..where((row) => row.serverId.equals(serverId))).go();
+    });
   }
 
   Server _toServer(ServerRow row) => Server(

@@ -440,4 +440,70 @@ class AppLocalizationsId extends AppLocalizations {
   String logsOutdated(String reason) {
     return 'Log di atas mungkin sudah lama. $reason';
   }
+
+  @override
+  String get alertsTitle => 'Peringatan deployment gagal';
+
+  @override
+  String get alertsSwitch => 'Beri tahu saat deployment gagal';
+
+  @override
+  String get alertsExplanation =>
+      'Dermaga memeriksa server kamu dari HP ini kira-kira setiap 15 menit selama HP online. Android bisa menunda pemeriksaan untuk menghemat baterai. Server di LAN atau VPN hanya bisa diperiksa selama HP ini ada di jaringan itu. Kegagalan sebelum fitur ini diaktifkan tidak dilaporkan.';
+
+  @override
+  String alertsHttpWarning(String servers) {
+    return 'Server ini memakai HTTP: $servers. Selama peringatan aktif, HP ini rutin mengirim token-nya tanpa enkripsi lewat jaringan apa pun yang sedang tersambung, termasuk Wi-Fi umum. Pakai HTTPS atau VPN yang terenkripsi.';
+  }
+
+  @override
+  String get alertsBlocked =>
+      'Android memblokir notifikasi dari Dermaga, jadi tidak ada yang diperiksa. Izinkan notifikasinya supaya peringatan jalan.';
+
+  @override
+  String get alertsOpenSettings => 'Buka pengaturan notifikasi';
+
+  @override
+  String get alertsChangeFailed => 'Peringatan gagal diubah. Coba lagi.';
+
+  @override
+  String get alertsErrorTitle => 'Peringatan gagal dimuat';
+
+  @override
+  String get alertsErrorBody => 'Pengaturan di HP ini tidak bisa dibaca.';
+
+  @override
+  String get alertsNeverChecked => 'Belum pernah diperiksa lengkap';
+
+  @override
+  String alertsLastChecked(String time) {
+    return 'Terakhir diperiksa lengkap: $time';
+  }
+
+  @override
+  String get alertsCheckFailed =>
+      'Pemeriksaan terbaru gagal. Buka server ini dari layar utama untuk melihat sebabnya.';
+
+  @override
+  String get alertChannelName => 'Deployment gagal';
+
+  @override
+  String alertDeploymentFailed(String app) {
+    return '$app: deployment gagal';
+  }
+
+  @override
+  String alertPreviewFailed(String app, String id) {
+    return '$app: pratinjau PR #$id gagal';
+  }
+
+  @override
+  String alertRestartFailed(String app) {
+    return '$app: mulai ulang gagal';
+  }
+
+  @override
+  String alertBody(String server) {
+    return 'Di $server. Buka Dermaga untuk melihat riwayat deployment.';
+  }
 }

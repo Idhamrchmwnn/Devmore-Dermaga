@@ -599,5 +599,106 @@
         "type": "String"
       }
     }
+  },
+  "alertsTitle": "Failed deployment alerts",
+  "@alertsTitle": {
+    "description": "Title of the alerts screen, and the button that opens it."
+  },
+  "alertsSwitch": "Notify me when a deployment fails",
+  "@alertsSwitch": {
+    "description": "Switch that turns the alerts on."
+  },
+  "alertsExplanation": "Dermaga checks your servers from this phone about every 15 minutes while it is online. Android may delay a check to save battery. Servers on a LAN or VPN can only be checked while this phone is on that network. Failures from before you turn this on are not reported.",
+  "@alertsExplanation": {
+    "description": "Explains the limits of the alerts."
+  },
+  "alertsHttpWarning": "These servers use HTTP: {servers}. While alerts are on, this phone regularly sends their tokens without encryption, on any network it is connected to, including public Wi-Fi. Use HTTPS or a VPN with an encrypted connection.",
+  "@alertsHttpWarning": {
+    "description": "Warning on the alerts screen when servers use HTTP.",
+    "placeholders": {
+      "servers": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsBlocked": "Android blocks notifications from Dermaga, so nothing is checked. Allow them to get alerts.",
+  "@alertsBlocked": {
+    "description": "Shown when notifications are not allowed."
+  },
+  "alertsOpenSettings": "Open notification settings",
+  "@alertsOpenSettings": {
+    "description": "Button that opens the Android settings of this app."
+  },
+  "alertsChangeFailed": "Could not change the alerts. Try again.",
+  "@alertsChangeFailed": {
+    "description": "Error after using the switch."
+  },
+  "alertsErrorTitle": "Could not load the alerts",
+  "@alertsErrorTitle": {
+    "description": "Heading when the alerts screen cannot be loaded."
+  },
+  "alertsErrorBody": "The settings on this phone could not be read.",
+  "@alertsErrorBody": {
+    "description": "Explanation below the alerts error heading."
+  },
+  "alertsNeverChecked": "Not fully checked yet",
+  "@alertsNeverChecked": {
+    "description": "Below a server whose apps were never all checked."
+  },
+  "alertsLastChecked": "Last full check: {time}",
+  "@alertsLastChecked": {
+    "description": "Below a server. The time is already formatted.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsCheckFailed": "The latest check failed. Open this server from the home screen to see why.",
+  "@alertsCheckFailed": {
+    "description": "Below a server whose latest check failed."
+  },
+  "alertChannelName": "Failed deployments",
+  "@alertChannelName": {
+    "description": "Name of the notification category in the Android settings."
+  },
+  "alertDeploymentFailed": "{app}: deployment failed",
+  "@alertDeploymentFailed": {
+    "description": "Notification title.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "alertPreviewFailed": "{app}: preview of PR #{id} failed",
+  "@alertPreviewFailed": {
+    "description": "Notification title for a preview of a pull request.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "alertRestartFailed": "{app}: restart failed",
+  "@alertRestartFailed": {
+    "description": "Notification title for a restart.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "alertBody": "On {server}. Open Dermaga to see the deployment history.",
+  "@alertBody": {
+    "description": "Notification text.",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
   }
 }

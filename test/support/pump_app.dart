@@ -1,3 +1,4 @@
+import 'package:dermaga/src/alerts/alert_providers.dart';
 import 'package:dermaga/src/app.dart';
 import 'package:dermaga/src/apps/app_providers.dart';
 import 'package:dermaga/src/auth/device_auth.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_alerts.dart';
 import 'fake_connection_tester.dart';
 import 'fake_device_auth.dart';
 import 'fake_platform_adapter.dart';
@@ -21,6 +23,8 @@ Future<void> pumpApp(
   FakeConnectionTester? connectionTester,
   FakePlatformAdapter? adapter,
   FakeDeviceAuth? deviceAuth,
+  FakeAlertNotifier? alertNotifier,
+  FakeAlertSchedule? alertSchedule,
 }) async {
   final appDatabase = database ?? memoryDatabase();
   addTearDown(appDatabase.close);
@@ -39,6 +43,12 @@ Future<void> pumpApp(
           (_, _) => adapter ?? FakePlatformAdapter(),
         ),
         deviceAuthProvider.overrideWithValue(deviceAuth ?? FakeDeviceAuth()),
+        alertNotifierProvider.overrideWithValue(
+          alertNotifier ?? FakeAlertNotifier(),
+        ),
+        alertScheduleProvider.overrideWithValue(
+          alertSchedule ?? FakeAlertSchedule(),
+        ),
       ],
       child: const DermagaApp(),
     ),

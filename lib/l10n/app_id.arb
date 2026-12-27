@@ -118,5 +118,22 @@
   "logsEmptyTitle": "Belum ada log",
   "logsEmptyBody": "Teks yang dicetak aplikasi ini akan muncul di sini.",
   "logsLineLimit": "Maksimal {count} baris terakhir, yang terbaru di bawah",
-  "logsOutdated": "Log di atas mungkin sudah lama. {reason}"
+  "logsOutdated": "Log di atas mungkin sudah lama. {reason}",
+  "alertsTitle": "Peringatan deployment gagal",
+  "alertsSwitch": "Beri tahu saat deployment gagal",
+  "alertsExplanation": "Dermaga memeriksa server kamu dari HP ini kira-kira setiap 15 menit selama HP online. Android bisa menunda pemeriksaan untuk menghemat baterai. Server di LAN atau VPN hanya bisa diperiksa selama HP ini ada di jaringan itu. Kegagalan sebelum fitur ini diaktifkan tidak dilaporkan.",
+  "alertsHttpWarning": "Server ini memakai HTTP: {servers}. Selama peringatan aktif, HP ini rutin mengirim token-nya tanpa enkripsi lewat jaringan apa pun yang sedang tersambung, termasuk Wi-Fi umum. Pakai HTTPS atau VPN yang terenkripsi.",
+  "alertsBlocked": "Android memblokir notifikasi dari Dermaga, jadi tidak ada yang diperiksa. Izinkan notifikasinya supaya peringatan jalan.",
+  "alertsOpenSettings": "Buka pengaturan notifikasi",
+  "alertsChangeFailed": "Peringatan gagal diubah. Coba lagi.",
+  "alertsErrorTitle": "Peringatan gagal dimuat",
+  "alertsErrorBody": "Pengaturan di HP ini tidak bisa dibaca.",
+  "alertsNeverChecked": "Belum pernah diperiksa lengkap",
+  "alertsLastChecked": "Terakhir diperiksa lengkap: {time}",
+  "alertsCheckFailed": "Pemeriksaan terbaru gagal. Buka server ini dari layar utama untuk melihat sebabnya.",
+  "alertChannelName": "Deployment gagal",
+  "alertDeploymentFailed": "{app}: deployment gagal",
+  "alertPreviewFailed": "{app}: pratinjau PR #{id} gagal",
+  "alertRestartFailed": "{app}: mulai ulang gagal",
+  "alertBody": "Di {server}. Buka Dermaga untuk melihat riwayat deployment."
 }

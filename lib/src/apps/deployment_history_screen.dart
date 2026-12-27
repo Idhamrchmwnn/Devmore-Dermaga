@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../platform/platform_adapter.dart';
 import '../servers/server.dart';
+import '../ui/date_time_text.dart';
 import '../ui/message_view.dart';
 import '../ui/notice.dart';
 import 'app_providers.dart';
@@ -237,23 +238,13 @@ class _DeploymentTile extends StatelessWidget {
         children: [
           if (commit != null)
             Text(commit, maxLines: 2, overflow: TextOverflow.ellipsis),
-          Text(_time(context)),
+          Text(switch (deployment.createdAt) {
+            final time? => dateTimeText(context, time),
+            null => AppLocalizations.of(context).deploymentTimeUnknown,
+          }),
         ],
       ),
     );
-  }
-
-  /// In the time zone and clock format of this phone.
-  String _time(BuildContext context) {
-    final time = deployment.createdAt?.toLocal();
-    if (time == null) return AppLocalizations.of(context).deploymentTimeUnknown;
-    final material = MaterialLocalizations.of(context);
-    final date = material.formatShortDate(time);
-    final clock = material.formatTimeOfDay(
-      TimeOfDay.fromDateTime(time),
-      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-    );
-    return '$date, $clock';
   }
 }
 
